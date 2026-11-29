@@ -35,7 +35,7 @@ export const projects: Project[] = [
     years: "2024 – 2026",
     featured: true,
     summary: "Swim goggles that let visually impaired people keep their prescription glasses on in the water.",
-    cover: F("dRx9NfOEZ4RcVDJ6WILZq2aTwI.png"),
+    cover: F("miog1-cover-sketch.png"),
     theme: { stage: "#0B4F6C", paper: "#EAF7FA" },
   },
   {

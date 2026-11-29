@@ -1051,11 +1051,12 @@
   "base": "/work/img/opt/jjaibot-site"
  },
  "/work/img/koreanfirst-cover.webp": {
-  "w": 800,
-  "h": 800,
+  "w": 3200,
+  "h": 2400,
   "widths": [
    480,
-   800
+   960,
+   1600
   ],
   "base": "/work/img/opt/koreanfirst-cover"
  },
@@ -1096,6 +1097,214 @@
    1600
   ],
   "base": "/work/img/opt/m4meWxWWV1UFLlh3kvLlHkju9B8"
+ },
+ "/work/img/miog1-cover-sketch.png": {
+  "w": 1600,
+  "h": 1664,
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "base": "/work/img/opt/miog1-cover-sketch"
+ },
+ "/work/img/miog1-sketch-cutouts.jpg": {
+  "w": 810,
+  "h": 1080,
+  "widths": [
+   480,
+   810
+  ],
+  "base": "/work/img/opt/miog1-sketch-cutouts"
+ },
+ "/work/img/miog1-sketch-p02.jpg": {
+  "w": 1600,
+  "h": 1144,
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "base": "/work/img/opt/miog1-sketch-p02"
+ },
+ "/work/img/miog1-sketch-p06.jpg": {
+  "w": 1600,
+  "h": 1038,
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "base": "/work/img/opt/miog1-sketch-p06"
+ },
+ "/work/img/miog1-sketch-p08.jpg": {
+  "w": 1057,
+  "h": 749,
+  "widths": [
+   480,
+   960,
+   1057
+  ],
+  "base": "/work/img/opt/miog1-sketch-p08"
+ },
+ "/work/img/miog1-sketch-p10.jpg": {
+  "w": 1041,
+  "h": 734,
+  "widths": [
+   480,
+   960,
+   1041
+  ],
+  "base": "/work/img/opt/miog1-sketch-p10"
+ },
+ "/work/img/miog1-sketch-p11.jpg": {
+  "w": 1042,
+  "h": 748,
+  "widths": [
+   480,
+   960,
+   1042
+  ],
+  "base": "/work/img/opt/miog1-sketch-p11"
+ },
+ "/work/img/miog1-sketch-p13.jpg": {
+  "w": 1069,
+  "h": 768,
+  "widths": [
+   480,
+   960,
+   1069
+  ],
+  "base": "/work/img/opt/miog1-sketch-p13"
+ },
+ "/work/img/miog1-sketch-p15.jpg": {
+  "w": 1051,
+  "h": 756,
+  "widths": [
+   480,
+   960,
+   1051
+  ],
+  "base": "/work/img/opt/miog1-sketch-p15"
+ },
+ "/work/img/miog1-sketch-p19.jpg": {
+  "w": 991,
+  "h": 705,
+  "widths": [
+   480,
+   960,
+   991
+  ],
+  "base": "/work/img/opt/miog1-sketch-p19"
+ },
+ "/work/img/miog1-sketch-p20.jpg": {
+  "w": 1001,
+  "h": 710,
+  "widths": [
+   480,
+   960,
+   1001
+  ],
+  "base": "/work/img/opt/miog1-sketch-p20"
+ },
+ "/work/img/miog1-sketch-p21.jpg": {
+  "w": 935,
+  "h": 664,
+  "widths": [
+   480,
+   935
+  ],
+  "base": "/work/img/opt/miog1-sketch-p21"
+ },
+ "/work/img/miog1-sketch-p24.jpg": {
+  "w": 1002,
+  "h": 714,
+  "widths": [
+   480,
+   960,
+   1002
+  ],
+  "base": "/work/img/opt/miog1-sketch-p24"
+ },
+ "/work/img/miog1-sketch-p25.jpg": {
+  "w": 1041,
+  "h": 760,
+  "widths": [
+   480,
+   960,
+   1041
+  ],
+  "base": "/work/img/opt/miog1-sketch-p25"
+ },
+ "/work/img/miog1-sketch-p27.jpg": {
+  "w": 1040,
+  "h": 759,
+  "widths": [
+   480,
+   960,
+   1040
+  ],
+  "base": "/work/img/opt/miog1-sketch-p27"
+ },
+ "/work/img/miog1-v2-cardboard.jpg": {
+  "w": 1080,
+  "h": 810,
+  "widths": [
+   480,
+   960,
+   1080
+  ],
+  "base": "/work/img/opt/miog1-v2-cardboard"
+ },
+ "/work/img/miog1-v21-render-back.png": {
+  "w": 1112,
+  "h": 761,
+  "widths": [
+   480,
+   960,
+   1112
+  ],
+  "base": "/work/img/opt/miog1-v21-render-back"
+ },
+ "/work/img/miog1-v21-render-hero.png": {
+  "w": 1120,
+  "h": 718,
+  "widths": [
+   480,
+   960,
+   1120
+  ],
+  "base": "/work/img/opt/miog1-v21-render-hero"
+ },
+ "/work/img/miog1-v21-sheet1-assembly.png": {
+  "w": 2481,
+  "h": 1753,
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "base": "/work/img/opt/miog1-v21-sheet1-assembly"
+ },
+ "/work/img/miog1-v21-sheet4-seal.png": {
+  "w": 2481,
+  "h": 1753,
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "base": "/work/img/opt/miog1-v21-sheet4-seal"
+ },
+ "/work/img/miog1-v21-sheet5-strap.png": {
+  "w": 2481,
+  "h": 1753,
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "base": "/work/img/opt/miog1-v21-sheet5-strap"
  },
  "/work/img/nKsKHdoGX0hof1MT6WcRXyyHNKs.png": {
   "w": 808,

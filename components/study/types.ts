@@ -41,7 +41,7 @@ export type Block =
   /** A quote on a warm panel with an accent edge. */
   | { type: "quote"; text: string; by?: string }
   /** Tinted panel with a small label, for a key insight. */
-  | { type: "callout"; label?: string; text: string[]; tone?: "accent" | "warm" }
+  | { type: "callout"; label?: string; text: string[]; tone?: "accent" | "warm"; link?: { label: string; href: string } }
   /** Two numbered step lists side by side; "after" is tinted. */
   | { type: "beforeAfter"; before: { title: string; steps: string[] }; after: { title: string; steps: string[] } }
   /** "The problem" headline on the left, numbered hairline list on the right. */
@@ -62,6 +62,8 @@ export type Block =
   | { type: "reflections"; items: { icon: "research" | "system" | "balance" | "craft"; title: string; text: string }[]; differently?: string[] }
   /** Figures: one full width, or two side by side. */
   | { type: "images"; images: Figure[] }
+  /** A grid of smaller figures, three across, each opening full size. */
+  | { type: "gallery"; label?: string; images: Figure[] }
   /** The scrolling row of client logos. */
   | { type: "logos"; label?: string }
   /** A video with a poster and an optional caption. */

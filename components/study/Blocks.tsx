@@ -11,6 +11,7 @@ import Rows from "./blocks/Rows";
 import Table from "./blocks/Table";
 import Reflections from "./blocks/Reflections";
 import Images from "./blocks/Images";
+import Gallery from "./blocks/Gallery";
 import LogoMarquee from "@/components/ui/LogoMarquee";
 import Video from "./blocks/Video";
 import type { Block } from "./types";
@@ -31,6 +32,7 @@ function One({ b }: { b: Block }) {
     case "table": return <Table {...b} />;
     case "reflections": return <Reflections {...b} />;
     case "images": return <Images {...b} />;
+    case "gallery": return <Gallery {...b} />;
     case "logos": return <LogoMarquee label={b.label} />;
     case "video": return <Video {...b} />;
   }

@@ -161,10 +161,28 @@ export const miog1: Study = {
           ],
         },
         {
+          type: "gallery",
+          label: "From the sketchbook",
+          images: [
+            { src: F("miog1-sketch-p11.jpg"), alt: "Labelled top view sketch of the goggles: visor, frame, seal, temple entry point, strap, temple storage and ear loop", caption: "Top view, labelled: visor, frame, seal, temple entry, temple storage and ear loop." },
+            { src: F("miog1-sketch-p02.jpg"), alt: "Cross-section sketch of the temple holder with notes", caption: "Cross-section of the temple holder, with notes on the seals." },
+            { src: F("miog1-sketch-p06.jpg"), alt: "Sketch of a strap passing through a buckle", caption: "First take on the strap and buckle." },
+            { src: F("miog1-sketch-p08.jpg"), alt: "Front outline of the goggles frame", caption: "Front outline of the frame." },
+            { src: F("miog1-sketch-p10.jpg"), alt: "Side sketch overlaying the goggles on a pair of glasses", caption: "Overlay: the goggles drawn over a pair of glasses." },
+            { src: F("miog1-sketch-p13.jpg"), alt: "Front sketch listing the parts: visor, visor frame, strap, seal, buckle", caption: "The parts list, and a note to solve for frames that point outward." },
+            { src: F("miog1-sketch-p15.jpg"), alt: "Overhead sketch of the frame and visor around a wide pair of glasses", caption: "From above: frame and visor around a wide pair of glasses." },
+            { src: F("miog1-sketch-p19.jpg"), alt: "Sketch of the two halves of an adjustable buckle for the cardboard prototype", caption: "The adjustable buckle used on the cardboard prototype." },
+            { src: F("miog1-sketch-p20.jpg"), alt: "Side view sketch showing the seal, strap and the pocket slit inside the seal", caption: "Side view: the pocket slit sits on the inside of the seal." },
+            { src: F("miog1-sketch-p21.jpg"), alt: "Four detail sketches comparing a separate and a combined strap and seal", caption: "Seal, strap and pocket: separate versus combined." },
+            { src: F("miog1-sketch-p24.jpg"), alt: "Full model redraw after the first cardboard prototype", caption: "Full redraw after prototype 1." },
+            { src: F("miog1-sketch-p27.jpg"), alt: "Labelled side view: seal, ear hole at eye level, temple strap and water seal with the temple pocket on top", caption: "Side view after the prototype: ear hole at eye level, pocket on top of the strap." },
+          ],
+        },
+        {
           type: "decisions",
           label: "V2 key decisions",
           items: [
-            { title: "3-layer sealing system", text: "Protection, fastening and sealing as three separate layers, stacked like those on large-frame swimming goggles but angled for reverse suction." },
+            { title: "One seal, inside the frame", text: "A silicone seal that sits between the frame and the face, like on large-frame swimming goggles: a firm base about 1cm thick, then a lip that thins toward the skin." },
             { title: "Temple pockets carry no strap load", text: "The strap anchors to the rigid front housing. Temple pockets stay soft and floating — they hold the temples but the pull goes around them, not through them." },
             { title: "Single curved visor", text: "Cylindrical, not bowl-shaped. Even thickness, no nose divider, with a transparent silicone skirt so edges almost disappear. Optically neutral by design." },
             { title: "Ratchet buckle at the back", text: "A toothed strap with a ratchet buckle, chosen over elastic cord. The buckle sits at the back of the head, not the sides, keeping adjustment away from the seal." },
@@ -189,7 +207,7 @@ export const miog1: Study = {
           rows: [
             { name: "Frame / housing", cells: ["PETG or nylon (FDM)", "Injection-moulded PC or PP"], tone: "gain" },
             { name: "Lens (curved visor)", cells: ["Cut from clear polycarbonate sheet", "Injection-moulded optical PC"], tone: "gain" },
-            { name: "Face seal (3-layer)", cells: ["Cast silicone in a printed mould", "Liquid silicone rubber moulded onto the frame"], tone: "gain" },
+            { name: "Face seal", cells: ["Cast silicone in a printed mould", "Liquid silicone rubber moulded onto the frame"], tone: "gain" },
             { name: "Temple pocket and hinge guard", cells: ["Cast silicone", "LSR, co-moulded with the seal"], tone: "gain" },
             { name: "Strap (toothed)", cells: ["TPU 95A print, then cast silicone", "Silicone compression moulding"], tone: "gain" },
             { name: "Ratchet buckles", cells: ["PETG or nylon, printed flexure as the spring", "Injection-moulded nylon or acetal"], tone: "gain" },
@@ -230,6 +248,62 @@ export const miog1: Study = {
             { title: "Halfway seal and strap", text: "Merging the seal and strap at the midpoint keeps the temple opening in check — the strap's temple opening starts from inside the seal." },
           ],
         },
+        {
+          type: "images",
+          images: [
+            { src: F("miog1-v2-cardboard.jpg"), alt: "Cardboard proof-of-concept model of the goggles", caption: "The cardboard proof of concept." },
+            { src: F("miog1-sketch-cutouts.jpg"), alt: "Paper cutouts of the frame shape in sharp and rounded versions", caption: "Paper cutouts used to try sharp and rounded frame shapes." },
+          ],
+        },
+      ],
+    },
+    /* ── CAD model ── */
+    {
+      kind: "blocks",
+      label: "CAD model",
+      tone: "tint",
+      heading: "The sketches became a first CAD model, part by part.",
+      intro:
+        "Version 2.1 of the model, in size M, turns the sketches and the cardboard findings into six parts with drawings for each. It's a concept: every dimension is a placeholder until fit testing on real faces and real glasses.",
+      blocks: [
+        {
+          type: "images",
+          images: [
+            { src: F("miog1-v21-render-hero.png"), alt: "CAD render of the MIO-G1 v2.1 goggles from the front, with a pair of glasses inside", caption: "From the front, with a wide pair of glasses inside." },
+            { src: F("miog1-v21-render-back.png"), alt: "CAD render of the goggles from behind showing the seal, temple pockets and back buckle", caption: "From behind: the seal, the temple pockets and the buckle." },
+          ],
+        },
+        {
+          type: "decisions",
+          label: "Part by part",
+          items: [
+            { title: "Frame", text: "172 × 62mm, 3.5mm wall. Holds the visor in a groove, and the strap is moulded onto its sides, so the pull never reaches the glasses." },
+            { title: "Visor", text: "1.5mm polycarbonate, curved side to side only (200mm radius) so it doesn't distort, and flat enough that wide glasses fit inside." },
+            { title: "Face seal", text: "Silicone, inside the frame. A 10mm base, then an 8mm lip that thins toward the skin, with a slimmer section over the nose." },
+            { title: "Temple slits", text: "6 × 4mm openings, 20% down from the top of the seal, where the arms of the glasses pass through to the pockets." },
+            { title: "Strap and temple pockets", text: "2.5mm silicone strap, no taller than the frame, with an ear hole and a pocket on top over each ear that holds the glasses' arm." },
+            { title: "Buckle", text: "One toothed ratchet buckle at the back of the head, with 3mm teeth, so adjustment stays away from the seal." },
+          ],
+        },
+        {
+          type: "images",
+          images: [
+            { src: F("miog1-v21-sheet1-assembly.png"), alt: "Technical drawing of the full assembly: front, side, top, inner and exploded views", caption: "Sheet 1: the assembly. Concept, dimensions to be confirmed by fit testing." },
+          ],
+        },
+        {
+          type: "images",
+          images: [
+            { src: F("miog1-v21-sheet4-seal.png"), alt: "Technical drawing of the face seal with sections", caption: "Sheet 4: the face seal." },
+            { src: F("miog1-v21-sheet5-strap.png"), alt: "Technical drawing of the strap and temple pockets with sections", caption: "Sheet 5: the strap and temple pockets." },
+          ],
+        },
+        {
+          type: "callout",
+          label: "Drawings",
+          text: ["All six drawing sheets, one per part, are in a single PDF. They're concept drawings: the dimensions are placeholders until fit testing."],
+          link: { label: "Download the drawings (PDF)", href: "/work/MIO-G1_v2.1_part_breakdown.pdf" },
+        },
       ],
     },
     /* ── Testing plan ── */
@@ -257,7 +331,7 @@ export const miog1: Study = {
       heading: "Physical products are slower to fix than screens, so every part has to work before cutting a mould.",
       items: [
         { title: "Measure real glasses at the next focus group", text: "Calipers on the thickest pair available, to validate the 35mm visor depth." },
-        { title: "Begin Onshape modelling", text: "Variable Studio for S / M / L, building in this order: frame, lens groove, seal, corners, strap sockets." },
+        { title: "Rebuild the model in Onshape", text: "Variable Studio for S / M / L, using the v2.1 drawings as the starting point, then real measurements once they're in." },
         { title: "Source materials for prototyping", text: "Platinum-cure silicone for casting seals, clear polycarbonate sheet for cutting visors, and the easy-to-pour material for first reference samples." },
         { title: "FEA and leak testing", text: "Simulate stress points digitally, then test the first silicone prototype under real pool conditions." },
       ],
