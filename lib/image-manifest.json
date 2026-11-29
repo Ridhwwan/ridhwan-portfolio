@@ -1050,6 +1050,15 @@
   ],
   "base": "/work/img/opt/jjaibot-site"
  },
+ "/work/img/koreanfirst-cover.png": {
+  "w": 800,
+  "h": 800,
+  "widths": [
+   480,
+   800
+  ],
+  "base": "/work/img/opt/koreanfirst-cover"
+ },
  "/work/img/koreanfirst-cover.webp": {
   "w": 3200,
   "h": 2400,

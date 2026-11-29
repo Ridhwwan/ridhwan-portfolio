@@ -2,7 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 import { useRef } from "react";
-import { Box, Code2, Globe, Monitor, Smartphone } from "lucide-react";
+import { Box, Code2, Globe, Monitor, Smartphone, Type } from "lucide-react";
 import SmartLink from "@/components/ui/SmartLink";
 import type { Platform, Project } from "@/lib/projects";
 import { useSettledHover } from "@/components/ui/useSettledHover";
@@ -15,6 +15,7 @@ const icons: Record<Platform, typeof Monitor> = {
   Website: Globe,
   Hardware: Box,
   Software: Code2,
+  Typeface: Type,
 };
 
 /** Image on top, then platform label, title and one-line summary. Hover follows through (see useSettledHover). */
