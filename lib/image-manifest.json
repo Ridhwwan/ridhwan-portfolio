@@ -1119,7 +1119,7 @@
  },
  "/work/img/miog1-sketch-p02.jpg": {
   "w": 1600,
-  "h": 1144,
+  "h": 1132,
   "widths": [
    480,
    960,
@@ -1129,7 +1129,7 @@
  },
  "/work/img/miog1-sketch-p06.jpg": {
   "w": 1600,
-  "h": 1038,
+  "h": 1024,
   "widths": [
    480,
    960,
@@ -1138,111 +1138,111 @@
   "base": "/work/img/opt/miog1-sketch-p06"
  },
  "/work/img/miog1-sketch-p08.jpg": {
-  "w": 1057,
-  "h": 749,
+  "w": 1031,
+  "h": 723,
   "widths": [
    480,
    960,
-   1057
+   1031
   ],
   "base": "/work/img/opt/miog1-sketch-p08"
  },
  "/work/img/miog1-sketch-p10.jpg": {
-  "w": 1041,
-  "h": 734,
+  "w": 1015,
+  "h": 708,
   "widths": [
    480,
    960,
-   1041
+   1015
   ],
   "base": "/work/img/opt/miog1-sketch-p10"
  },
  "/work/img/miog1-sketch-p11.jpg": {
-  "w": 1042,
-  "h": 748,
+  "w": 1016,
+  "h": 722,
   "widths": [
    480,
    960,
-   1042
+   1016
   ],
   "base": "/work/img/opt/miog1-sketch-p11"
  },
  "/work/img/miog1-sketch-p13.jpg": {
-  "w": 1069,
-  "h": 768,
+  "w": 1043,
+  "h": 742,
   "widths": [
    480,
    960,
-   1069
+   1043
   ],
   "base": "/work/img/opt/miog1-sketch-p13"
  },
  "/work/img/miog1-sketch-p15.jpg": {
-  "w": 1051,
-  "h": 756,
+  "w": 1025,
+  "h": 730,
   "widths": [
    480,
    960,
-   1051
+   1025
   ],
   "base": "/work/img/opt/miog1-sketch-p15"
  },
  "/work/img/miog1-sketch-p19.jpg": {
-  "w": 991,
-  "h": 705,
+  "w": 967,
+  "h": 681,
   "widths": [
    480,
    960,
-   991
+   967
   ],
   "base": "/work/img/opt/miog1-sketch-p19"
  },
  "/work/img/miog1-sketch-p20.jpg": {
-  "w": 1001,
-  "h": 710,
+  "w": 977,
+  "h": 686,
   "widths": [
    480,
    960,
-   1001
+   977
   ],
   "base": "/work/img/opt/miog1-sketch-p20"
  },
  "/work/img/miog1-sketch-p21.jpg": {
-  "w": 935,
-  "h": 664,
+  "w": 913,
+  "h": 642,
   "widths": [
    480,
-   935
+   913
   ],
   "base": "/work/img/opt/miog1-sketch-p21"
  },
  "/work/img/miog1-sketch-p24.jpg": {
-  "w": 1002,
-  "h": 714,
+  "w": 978,
+  "h": 690,
   "widths": [
    480,
    960,
-   1002
+   978
   ],
   "base": "/work/img/opt/miog1-sketch-p24"
  },
  "/work/img/miog1-sketch-p25.jpg": {
-  "w": 1041,
-  "h": 760,
+  "w": 1015,
+  "h": 734,
   "widths": [
    480,
    960,
-   1041
+   1015
   ],
   "base": "/work/img/opt/miog1-sketch-p25"
  },
  "/work/img/miog1-sketch-p27.jpg": {
-  "w": 1040,
-  "h": 759,
+  "w": 1014,
+  "h": 733,
   "widths": [
    480,
    960,
-   1040
+   1014
   ],
   "base": "/work/img/opt/miog1-sketch-p27"
  },
