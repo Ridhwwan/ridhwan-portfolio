@@ -1116,6 +1116,66 @@
   ],
   "base": "/work/img/opt/miog1-cover-sketch"
  },
+ "/work/img/miog1-model-step1.png": {
+  "w": 1760,
+  "h": 991,
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "base": "/work/img/opt/miog1-model-step1"
+ },
+ "/work/img/miog1-model-step2.png": {
+  "w": 1760,
+  "h": 991,
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "base": "/work/img/opt/miog1-model-step2"
+ },
+ "/work/img/miog1-model-step3.png": {
+  "w": 1760,
+  "h": 991,
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "base": "/work/img/opt/miog1-model-step3"
+ },
+ "/work/img/miog1-model-step4.png": {
+  "w": 1760,
+  "h": 991,
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "base": "/work/img/opt/miog1-model-step4"
+ },
+ "/work/img/miog1-model-step5.png": {
+  "w": 1760,
+  "h": 991,
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "base": "/work/img/opt/miog1-model-step5"
+ },
+ "/work/img/miog1-model-step6.png": {
+  "w": 1760,
+  "h": 991,
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "base": "/work/img/opt/miog1-model-step6"
+ },
  "/work/img/miog1-sketch-cutouts.jpg": {
   "w": 810,
   "h": 1080,

@@ -304,6 +304,27 @@ export const miog1: Study = {
           text: ["All six drawing sheets, one per part, are in a single PDF. They're concept drawings: the dimensions are placeholders until fit testing."],
           link: { label: "Download the drawings (PDF)", href: "/work/MIO-G1_v2.1_part_breakdown.pdf" },
         },
+        {
+          type: "callout",
+          label: "Build guide",
+          text: ["The same model as a 17-step Onshape guide: every sketch with its plane and dimensions, then the feature that turns it into 3D. It's how I'm rebuilding the model myself."],
+          link: { label: "Download the build guide (PDF)", href: "/work/MIO-G1_v2.1_Onshape_build_guide.pdf" },
+        },
+      ],
+    },
+    /* ── Modelling process ── */
+    {
+      kind: "final",
+      label: "Modelling process",
+      heading: "From one outline to five parts, sketch by sketch.",
+      intro: "Each stage starts as a 2D sketch with its dimensions and becomes 3D with an extrude, an intersect or a cut. Teal marks what each stage adds.",
+      steps: [
+        { tab: "1 · Outline", src: F("miog1-model-step1.png"), caption: "One front outline, 172 × 62, drives the frame, visor and seal. Two arcs from above give the shell its curve." },
+        { tab: "2 · Frame", src: F("miog1-model-step2.png"), caption: "The frame is the shell cut to a 3.5 wall, with thicker corners where the strap and slits sit." },
+        { tab: "3 · Visor", src: F("miog1-model-step3.png"), caption: "The visor is the outline offset 1.5 inward, curved only side to side (R200) so it doesn't distort." },
+        { tab: "4 · Seal", src: F("miog1-model-step4.png"), caption: "The seal is built in three bands that step out toward the face, then thinned over the nose." },
+        { tab: "5 · Strap", src: F("miog1-model-step5.png"), caption: "The strap tapers from 60 at the sides to 24 at the back, with an ear hole and a pocket on top for each arm of the glasses." },
+        { tab: "6 · Buckle", src: F("miog1-model-step6.png"), caption: "A ratchet buckle at the back of the head finishes the size M model." },
       ],
     },
     /* ── Testing plan ── */
