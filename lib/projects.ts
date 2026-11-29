@@ -46,7 +46,7 @@ export const projects: Project[] = [
     years: "2026",
     featured: true,
     summary: "A variable typeface that writes Latin letters with Hangul-inspired shapes based on phonetic proximity.",
-    cover: F("koreanfirst-cover.png"),
+    cover: F("koreanfirst-thumb.png"),
     theme: { stage: "#2C1810", paper: "#F5E6DA" },
   },
   {

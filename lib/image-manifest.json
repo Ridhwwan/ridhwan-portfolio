@@ -1050,22 +1050,12 @@
   ],
   "base": "/work/img/opt/jjaibot-site"
  },
- "/work/img/koreanfirst-cover.png": {
+ "/work/img/koreanfirst-cover.webp": {
   "w": 800,
   "h": 800,
   "widths": [
    480,
    800
-  ],
-  "base": "/work/img/opt/koreanfirst-cover"
- },
- "/work/img/koreanfirst-cover.webp": {
-  "w": 3200,
-  "h": 2400,
-  "widths": [
-   480,
-   960,
-   1600
   ],
   "base": "/work/img/opt/koreanfirst-cover"
  },
@@ -1077,6 +1067,15 @@
    927
   ],
   "base": "/work/img/opt/koreanfirst-glyphs"
+ },
+ "/work/img/koreanfirst-thumb.png": {
+  "w": 800,
+  "h": 800,
+  "widths": [
+   480,
+   800
+  ],
+  "base": "/work/img/opt/koreanfirst-thumb"
  },
  "/work/img/lA2AYLQ9hxSq7QuDYg6t5SehZY.png": {
   "w": 842,
