@@ -1051,12 +1051,11 @@
   "base": "/work/img/opt/jjaibot-site"
  },
  "/work/img/koreanfirst-cover.webp": {
-  "w": 3200,
-  "h": 2400,
+  "w": 800,
+  "h": 800,
   "widths": [
    480,
-   960,
-   1600
+   800
   ],
   "base": "/work/img/opt/koreanfirst-cover"
  },
