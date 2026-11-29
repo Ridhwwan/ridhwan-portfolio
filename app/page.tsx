@@ -1,8 +1,26 @@
 import SectionIntro from "@/components/ui/SectionIntro";
 import ButtonLink from "@/components/ui/ButtonLink";
-import ProjectGrid from "@/components/ProjectGrid";
+import FilteredProjectGrid from "@/components/FilteredProjectGrid";
 import LogoMarquee from "@/components/ui/LogoMarquee";
 import { projects } from "@/lib/projects";
+import { cadModels } from "@/lib/cad-models";
+import type { Project } from "@/lib/projects";
+
+/** Convert each CAD model into a Project card. */
+const cadProjects: Project[] = cadModels.map((m) => ({
+  slug: `cad-${m.id}`,
+  platform: "Hardware" as const,
+  title: m.name,
+  short: m.name,
+  years: "2026",
+  summary: "CAD model designed in Onshape.",
+  external: m.link,
+  cover: m.thumbnail,
+  theme: { stage: "#1E1E22", paper: "#E0E0E4" },
+}));
+
+/** All projects combined — regular + CAD models. */
+const allProjects: Project[] = [...projects, ...cadProjects];
 
 export default function Home() {
   return (
@@ -16,7 +34,7 @@ export default function Home() {
         action={<ButtonLink href="/contact" variant="outline">Let&rsquo;s talk</ButtonLink>}
       />
       <div className="home-logos"><LogoMarquee /></div>
-      <ProjectGrid projects={projects} />
+      <FilteredProjectGrid projects={allProjects} />
     </div>
   );
 }

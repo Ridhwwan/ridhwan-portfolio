@@ -910,6 +910,16 @@
   ],
   "base": "/work/img/opt/cVyYqONeFAGRlxAbaJcsl2SWQ64"
  },
+ "/work/img/cad-collage.png": {
+  "w": 1200,
+  "h": 800,
+  "widths": [
+   480,
+   960,
+   1200
+  ],
+  "base": "/work/img/opt/cad-collage"
+ },
  "/work/img/ciBgi0f1zWpAwOpPzeOlCmT80o.png": {
   "w": 1920,
   "h": 1080,
@@ -1039,6 +1049,25 @@
    1600
   ],
   "base": "/work/img/opt/jjaibot-site"
+ },
+ "/work/img/koreanfirst-cover.webp": {
+  "w": 3200,
+  "h": 2400,
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "base": "/work/img/opt/koreanfirst-cover"
+ },
+ "/work/img/koreanfirst-glyphs.png": {
+  "w": 927,
+  "h": 726,
+  "widths": [
+   480,
+   927
+  ],
+  "base": "/work/img/opt/koreanfirst-glyphs"
  },
  "/work/img/lA2AYLQ9hxSq7QuDYg6t5SehZY.png": {
   "w": 842,

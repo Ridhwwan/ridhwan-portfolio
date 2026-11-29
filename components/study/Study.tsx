@@ -40,10 +40,10 @@ function toneOf(sec: StudySection) {
  * A long-form case study: hero, then numbered sections, then "next case study".
  * Light and airy, with the project's colour as the only accent.
  */
-export default function Study({ study, next }: { study: StudyData; next?: { href: string; title: string } }) {
+export default function Study({ study, next, heroContent }: { study: StudyData; next?: { href: string; title: string }; heroContent?: React.ReactNode }) {
   return (
     <article className={s.study} style={{ "--study-accent": study.accent } as React.CSSProperties}>
-      <div className={s.inner}><StudyHero study={study} /></div>
+      <div className={s.inner}><StudyHero study={study} heroContent={heroContent} /></div>
       {study.sections.map((sec, i) => (
         <StudySectionShell key={sec.label} n={i + 1} label={sec.label} heading={sec.heading} intro={"intro" in sec ? sec.intro : undefined} tone={toneOf(sec)}>
           <Body sec={sec} slug={study.slug} />

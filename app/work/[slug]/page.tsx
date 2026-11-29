@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Study from "@/components/study/Study";
+import TypeTester from "@/components/type/TypeTester";
 import { caseStudies, getProject, publishedStudies } from "@/lib/projects";
 import { STUDIES } from "@/lib/studies";
 
@@ -29,5 +30,6 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
   const i = publishedStudies.indexOf(p);
   const n = publishedStudies[(i + 1) % publishedStudies.length];
   const next = n && n !== p ? { href: `/work/${n.slug}`, title: n.short } : undefined;
-  return <Study study={STUDIES[slug]} next={next} />;
+  const heroContent = slug === "koreanfirst" ? <TypeTester /> : undefined;
+  return <Study study={STUDIES[slug]} next={next} heroContent={heroContent} />;
 }

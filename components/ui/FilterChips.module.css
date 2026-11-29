@@ -1,4 +1,4 @@
-.row { display: flex; flex-wrap: wrap; gap: 8px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
 .chip {
   font: inherit; font-size: var(--fs-label); font-weight: 400; letter-spacing: var(--label-tracking); text-transform: var(--label-case); color: var(--ink);
   height: 36px; padding: 0 14px; border-radius: var(--radius-control); cursor: pointer;

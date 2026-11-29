@@ -4,7 +4,7 @@ import type { Study } from "./types";
 import s from "./study.module.css";
 
 /** Back link, client mark, outcome headline, intro, the meta row and the hero shot. */
-export default function StudyHero({ study }: { study: Study }) {
+export default function StudyHero({ study, heroContent }: { study: Study; heroContent?: React.ReactNode }) {
   const h = study.hero;
   return (
     <header className={s.hero}>
@@ -40,11 +40,13 @@ export default function StudyHero({ study }: { study: Study }) {
           </div>
         )}
       </dl>
-      {h.image && (
+      {heroContent ? (
+        <div className={s.heroShot}>{heroContent}</div>
+      ) : h.image ? (
         <figure className={s.heroShot}>
           <Img src={h.image.src} alt={h.image.alt} sizes="(max-width: 1100px) 100vw, 1040px" priority />
         </figure>
-      )}
+      ) : null}
     </header>
   );
 }
