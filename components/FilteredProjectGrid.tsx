@@ -6,12 +6,12 @@ import FilterChips from "@/components/ui/FilterChips";
 import type { Project } from "@/lib/projects";
 import styles from "./ProjectGrid.module.css";
 
-export type WorkCategory = "All" | "Product design" | "Physical product" | "CAD";
+export type WorkCategory = "All" | "Product design" | "Consumer product" | "CAD";
 
 /** Map each project slug to a category. */
 const CATEGORY_MAP: Record<string, WorkCategory> = {
-  // Physical product
-  miog1: "Physical product",
+  // Consumer product
+  miog1: "Consumer product",
   // CAD — handled separately
 };
 
@@ -21,7 +21,7 @@ function getCategory(p: Project): WorkCategory {
   return CATEGORY_MAP[p.slug] ?? "Product design";
 }
 
-const TABS: WorkCategory[] = ["All", "Product design", "Physical product", "CAD"];
+const TABS: WorkCategory[] = ["All", "Product design", "Consumer product", "CAD"];
 
 type Props = {
   projects: Project[];
