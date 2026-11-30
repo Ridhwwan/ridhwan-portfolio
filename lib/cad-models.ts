@@ -113,6 +113,19 @@ export const cadModels: CadModel[] = [
     color: "#3d3d3d",
   },
   {
+    id: "pipe-saddle-clamp",
+    name: "Pipe Saddle Clamp",
+    thumbnail: "/cad/pipe-saddle-clamp/iso.png",
+    views: [
+      { src: "/cad/pipe-saddle-clamp/iso.png", alt: "Shaded isometric" },
+      { src: "/cad/pipe-saddle-clamp/front.png", alt: "Front view" },
+      { src: "/cad/pipe-saddle-clamp/side.png", alt: "Side profile" },
+      { src: "/cad/pipe-saddle-clamp/wireframe.png", alt: "Wireframe isometric" },
+    ],
+    link: "https://cad.onshape.com/documents/44804a9e7ec250d3e11bf590/w/d12da28f8f701fc2932041ce/e/8d4d156a3b31c1126862e2f4?renderMode=0&uiState=6b0d7ccba3af4a0fa655e9f2",
+    color: "#7f8c8d",
+  },
+  {
     id: "curved-stack",
     name: "Curved Stack",
     thumbnail: "/cad/curved-stack/iso.png",
