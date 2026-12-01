@@ -126,6 +126,19 @@ export const cadModels: CadModel[] = [
     color: "#7f8c8d",
   },
   {
+    id: "post-cap",
+    name: "Post Cap",
+    thumbnail: "/cad/post-cap/iso.png",
+    views: [
+      { src: "/cad/post-cap/iso.png", alt: "Shaded isometric" },
+      { src: "/cad/post-cap/iso2.png", alt: "Shaded isometric alternate angle" },
+      { src: "/cad/post-cap/front.png", alt: "Wireframe front view" },
+      { src: "/cad/post-cap/side.png", alt: "Wireframe side view" },
+    ],
+    link: "https://cad.onshape.com/documents/5dc295a86b94b72c08621802/w/686b75f1d288e28b4146d4b1/e/6134e0af896135afc48a0a39?renderMode=3&leftPanel=false&uiState=6b0ef0ec9615867cb8ce5606",
+    color: "#c0392b",
+  },
+  {
     id: "curved-stack",
     name: "Curved Stack",
     thumbnail: "/cad/curved-stack/iso.png",
