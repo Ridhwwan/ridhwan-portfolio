@@ -25,6 +25,17 @@ export const monievend: Study = {
   },
   sections: [
     {
+      kind: "tldr",
+      label: "TL;DR",
+      heading: "A quick overview of the project.",
+      cards: [
+        { icon: "challenge", title: "The challenge", text: "Nigerian small businesses needed bill payments and transfers that work without reliable internet." },
+        { icon: "approach", title: "Approach", text: "Research with sceptical participants using paper questionnaires and word of mouth, personas and site architecture for three user types." },
+        { icon: "solution", title: "Solution", text: "A website and client portal with phone-number sign-up, plain-language copy and a scalable style guide." },
+        { icon: "impact", title: "Impact", text: "Dev-ready specs for every screen, a sign-up flow that doesn't require email, and a trust-first design language." },
+      ],
+    },
+    {
       kind: "blocks",
       label: "Context",
       heading: "No internet, no problem.",

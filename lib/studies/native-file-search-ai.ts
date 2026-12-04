@@ -29,6 +29,17 @@ export const nativeFileSearchAi: Study = {
   },
   sections: [
     {
+      kind: "tldr",
+      label: "TL;DR",
+      heading: "A quick overview of the project.",
+      cards: [
+        { icon: "challenge", title: "The challenge", text: "55,000+ screenshots and no way to find the right one — phone file managers lack natural-language search." },
+        { icon: "approach", title: "Approach", text: "Feasibility research on mid-range hardware, personas, journey maps and A/B usability tests across multiple rounds." },
+        { icon: "solution", title: "Solution", text: "A file manager with voice and text search, offline by default, with a server mode for higher accuracy." },
+        { icon: "impact", title: "Impact", text: "An interactive high-fidelity prototype on a 4/8px grid. Google's Pixel 9 later shipped a similar concept." },
+      ],
+    },
+    {
       kind: "blocks",
       label: "The brief",
       heading: "Tens of thousands of screenshots. No way to find the one I needed.",

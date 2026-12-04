@@ -28,6 +28,17 @@ export const presetSaver: Study = {
   },
   sections: [
     {
+      kind: "tldr",
+      label: "TL;DR",
+      heading: "A quick overview of Preset saver.",
+      cards: [
+        { icon: "challenge", title: "The challenge", text: "Creators can't repeat a camera look across environments without external editing apps." },
+        { icon: "approach", title: "Approach", text: "Market research, user interviews, a competitive analysis, and two rounds of usability tests with alpha users." },
+        { icon: "solution", title: "Solution", text: "A system-level camera feature that saves full setups as presets and embeds them inside shared photos." },
+        { icon: "impact", title: "Impact", text: "An interactive high-fidelity prototype with onboarding, sharing with privacy options, and cross-device camera support." },
+      ],
+    },
+    {
       kind: "blocks",
       label: "Context",
       heading: "Same shot, every time.",

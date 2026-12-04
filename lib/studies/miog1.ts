@@ -26,9 +26,20 @@ export const miog1: Study = {
       { label: "How lenses correct sight", href: "https://youtu.be/CJ6aB5ULqa0?si=0CJ3yhmNidcICGSn" },
       { label: "Wald and the armour problem", href: "https://medium.com/@penguinpress/an-excerpt-from-how-not-to-be-wrong-by-jordan-ellenberg-664e708cfc3d" },
     ],
-    image: { src: F("dRx9NfOEZ4RcVDJ6WILZq2aTwI.png"), alt: "Line drawing of the MIO-G1 goggles" },
+    image: { src: F("miog1-v21-render-hero.png"), alt: "CAD render of the MIO-G1 goggles from the front, with a pair of glasses inside" },
   },
   sections: [
+    {
+      kind: "tldr",
+      label: "TL;DR",
+      heading: "A quick overview of MIO-G1.",
+      cards: [
+        { icon: "challenge", title: "The challenge", text: "Visually impaired swimmers can't wear glasses in water, and prescription goggles are niche and expensive." },
+        { icon: "approach", title: "Approach", text: "A focus group, a competitive teardown, 28 sketch pages, a cardboard proof of concept, and engineering research." },
+        { icon: "solution", title: "Solution", text: "Swim goggles with a wide visor and temple pockets that hold the wearer's own prescription glasses inside a watertight seal." },
+        { icon: "impact", title: "Impact", text: "A six-part parametric CAD model in three sizes, full technical drawings and a materials plan ready for prototyping." },
+      ],
+    },
     {
       kind: "blocks",
       label: "Context",

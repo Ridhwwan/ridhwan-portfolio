@@ -27,6 +27,17 @@ export const koreanfirst: Study = {
     image: { src: F("koreanfirst-cover.webp"), alt: "The word KOREANFIRST set in the KoreanFirst typeface, mixing Latin and Hangul glyphs" },
   },
   sections: [
+    {
+      kind: "tldr",
+      label: "TL;DR",
+      heading: "A quick overview of KoreanFirst.",
+      cards: [
+        { icon: "challenge", title: "The challenge", text: "Korean speakers lack a typeface that reflects the phonetic overlaps between Latin and Hangul writing systems." },
+        { icon: "approach", title: "Approach", text: "A phonetic rule system that swaps ten Latin letters for Hangul jamo by sound proximity, not visual similarity." },
+        { icon: "solution", title: "Solution", text: "A variable font (200–700 weight) with 58 glyphs, served as WOFF2, with a live type tester on the portfolio." },
+        { icon: "impact", title: "Impact", text: "A working variable typeface, a live type tester, and a system clean enough for open-source release." },
+      ],
+    },
     /* ── Origin ── */
     {
       kind: "blocks",

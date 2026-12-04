@@ -25,6 +25,17 @@ export const jjaibot: Study = {
   },
   sections: [
     {
+      kind: "tldr",
+      label: "TL;DR",
+      heading: "A quick overview of the project.",
+      cards: [
+        { icon: "challenge", title: "The challenge", text: "AI model outputs for wildfire and weather prediction were unusable without clear, actionable interfaces." },
+        { icon: "approach", title: "Approach", text: "Worked with data scientists to start every view from what the model actually produces, then wireframed and tested." },
+        { icon: "solution", title: "Solution", text: "Remote-ready views for weather prediction and wildfire tracking, designed for any screen size." },
+        { icon: "impact", title: "Impact", text: "A live website and working front-end built from tested prototypes, shipped across four AI programmes." },
+      ],
+    },
+    {
       kind: "blocks",
       label: "Context",
       heading: "AI for the environment, wildlife and people.",
