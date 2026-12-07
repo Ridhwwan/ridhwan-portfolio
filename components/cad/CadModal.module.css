@@ -13,8 +13,9 @@
 .modal {
   background: var(--tile, #fff);
   border-radius: 16px;
-  width: 72vw;
-  height: 80vh;
+  width: fit-content;
+  max-width: 90vw;
+  height: 90vh;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -100,7 +101,7 @@
 /* Tablet */
 @media (max-width: 1000px) {
   .modal {
-    width: 85vw;
+    max-width: 92vw;
   }
 }
 
