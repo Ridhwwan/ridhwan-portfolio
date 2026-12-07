@@ -14,7 +14,7 @@
   background: var(--tile, #fff);
   border-radius: 16px;
   width: 72vw;
-  max-height: 88vh;
+  height: 80vh;
   display: flex;
   flex-direction: column;
   overflow: hidden;
