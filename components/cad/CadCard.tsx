@@ -49,7 +49,7 @@ export default function CadCard({ model }: { model: CadModel }) {
               className={styles.drawingLink}
               onClick={(e) => e.stopPropagation()}
             >
-              View drawing ↗
+              View dimension drawing ↗
             </a>
           )}
         </div>
