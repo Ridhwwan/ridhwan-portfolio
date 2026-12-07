@@ -139,6 +139,19 @@ export const cadModels: CadModel[] = [
     color: "#c0392b",
   },
   {
+    id: "pivot-flange",
+    name: "Pivot Flange",
+    thumbnail: "/cad/pivot-flange/iso.png",
+    views: [
+      { src: "/cad/pivot-flange/iso.png", alt: "Shaded isometric" },
+      { src: "/cad/pivot-flange/front.png", alt: "Front view" },
+      { src: "/cad/pivot-flange/top.png", alt: "Top view" },
+      { src: "/cad/pivot-flange/side.png", alt: "Side profile" },
+    ],
+    link: "https://cad.onshape.com/documents/98d3a6174a01f9be6a9fe7fa/w/c35b7de61833cc1dfc30e104/e/e01ed8c4f6b082f8bb21f6eb?renderMode=0&uiState=6b16563ecc8cf18a0a19dcea",
+    color: "#3d3d3d",
+  },
+  {
     id: "curved-stack",
     name: "Curved Stack",
     thumbnail: "/cad/curved-stack/iso.png",
