@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import ProjectCard from "./ProjectCard";
+import CadGrid from "@/components/cad/CadGrid";
 import FilterChips from "@/components/ui/FilterChips";
 import type { Project } from "@/lib/projects";
 import styles from "./ProjectGrid.module.css";
@@ -31,18 +32,37 @@ type Props = {
 export default function FilteredProjectGrid({ projects }: Props) {
   const [active, setActive] = useState<string>("All");
 
+  // When CAD tab is active, show the full CadGrid instead
+  if (active === "CAD") {
+    return (
+      <>
+        <FilterChips label="Filter projects" options={TABS} value={active} onChange={setActive} />
+        <CadGrid />
+      </>
+    );
+  }
+
+  // For other tabs: put the CAD collection card first, then the rest
+  const cadCard = projects.find((p) => p.slug === "cad-collection");
+  const others = projects.filter((p) => p.slug !== "cad-collection");
+
   const filtered =
     active === "All"
-      ? projects
-      : projects.filter((p) => getCategory(p) === active);
+      ? others
+      : others.filter((p) => getCategory(p) === active);
 
   return (
     <>
       <FilterChips label="Filter projects" options={TABS} value={active} onChange={setActive} />
       <ul className={styles.grid}>
+        {cadCard && (
+          <li key={cadCard.slug}>
+            <ProjectCard p={cadCard} priority />
+          </li>
+        )}
         {filtered.map((p, i) => (
           <li key={p.slug}>
-            <ProjectCard p={p} priority={i < 3} />
+            <ProjectCard p={p} priority={i < 2} />
           </li>
         ))}
       </ul>
