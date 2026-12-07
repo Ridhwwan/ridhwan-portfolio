@@ -17,7 +17,7 @@ const CATEGORY_MAP: Record<string, WorkCategory> = {
 
 /** Returns the category for a project. Defaults to "Product design". */
 function getCategory(p: Project): WorkCategory {
-  if (p.slug.startsWith("cad-")) return "CAD";
+  if (p.slug === "cad-collection" || p.slug.startsWith("cad-")) return "CAD";
   return CATEGORY_MAP[p.slug] ?? "Product design";
 }
 

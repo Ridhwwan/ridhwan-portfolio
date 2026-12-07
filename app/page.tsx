@@ -6,21 +6,21 @@ import { projects } from "@/lib/projects";
 import { cadModels } from "@/lib/cad-models";
 import type { Project } from "@/lib/projects";
 
-/** Convert each CAD model into a Project card. */
-const cadProjects: Project[] = cadModels.map((m) => ({
-  slug: `cad-${m.id}`,
-  platform: "Hardware" as const,
-  title: m.name,
-  short: m.name,
+/** Single card that links to the dedicated /cad gallery. */
+const cadCard: Project = {
+  slug: "cad-collection",
+  platform: "Hardware",
+  title: "CAD Models",
+  short: "CAD Models",
   years: "2026",
-  summary: "CAD model designed in Onshape.",
-  external: m.link,
-  cover: m.thumbnail,
+  summary: `${cadModels.length} mechanical parts and everyday objects, modelled in Onshape.`,
+  external: "/cad",
+  cover: "/work/img/cad-collage.png",
   theme: { stage: "#1E1E22", paper: "#E0E0E4" },
-}));
+};
 
-/** All projects combined — regular + CAD models. */
-const allProjects: Project[] = [...projects, ...cadProjects];
+/** All projects combined — regular + single CAD card. */
+const allProjects: Project[] = [...projects, cadCard];
 
 export default function Home() {
   return (
