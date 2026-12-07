@@ -1,37 +1,36 @@
+/* Root — fills available space, flex column */
 .detail {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  height: 100%;
+  gap: 12px;
 }
 
-/* Main viewing area */
-.mainImg {
-  width: 100%;
-  aspect-ratio: 1;
-  border-radius: var(--radius);
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-}
-
-.img {
-  width: 80%;
-  height: 80%;
-  object-fit: contain;
-}
-
-/* Thumbnail strip — horizontal, scrollable */
-.thumbStrip {
+/* Viewer: thumbnails + main image side by side (desktop) */
+.viewer {
   display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding-bottom: 4px;
+  gap: 12px;
+  flex: 1;
+  min-height: 0; /* allow shrink inside modal */
 }
+
+/* ── Thumbnail column (vertical on desktop) ── */
+.thumbCol {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+}
+.thumbCol::-webkit-scrollbar { display: none; }
 
 .thumb {
   width: 56px;
   height: 56px;
   min-width: 56px;
+  min-height: 56px;
   border-radius: 6px;
   overflow: hidden;
   border: 2px solid transparent;
@@ -43,11 +42,53 @@
 .thumb:hover { border-color: var(--ink-soft); }
 .thumb img { width: 100%; height: 100%; object-fit: contain; }
 
-/* Action buttons */
+/* ── Main image ── */
+.mainImg {
+  flex: 1;
+  min-width: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.imgSlide {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.img {
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+}
+
+/* ── Slide animations ── */
+@keyframes slideInFromRight {
+  from { transform: translateX(40px); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+@keyframes slideInFromLeft {
+  from { transform: translateX(-40px); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+
+.slideLeft  { animation: slideInFromRight 0.25s ease-out; }
+.slideRight { animation: slideInFromLeft  0.25s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .slideLeft, .slideRight { animation: none; }
+}
+
+/* ── Action buttons ── */
 .actions {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
+  flex-shrink: 0;
 }
 
 .btn {
@@ -74,4 +115,23 @@
 .btnOutline:hover {
   background: color-mix(in srgb, var(--ink) 4%, transparent);
   opacity: 1;
+}
+
+/* ── Mobile: stack layout ── */
+@media (max-width: 620px) {
+  .viewer {
+    flex-direction: column-reverse; /* image on top, thumbs below */
+  }
+
+  .thumbCol {
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 2px;
+  }
+
+  .mainImg {
+    aspect-ratio: 1;
+    flex: none;
+  }
 }
