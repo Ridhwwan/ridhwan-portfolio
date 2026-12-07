@@ -5,12 +5,15 @@ import { cadModels } from "@/lib/cad-models";
 import CadDetailView from "@/components/cad/CadDetailView";
 import styles from "./page.module.css";
 
+type PageProps = { params: Promise<{ id: string }> };
+
 export function generateStaticParams() {
   return cadModels.map((m) => ({ id: m.id }));
 }
 
-export function generateMetadata({ params }: { params: { id: string } }) {
-  const model = cadModels.find((m) => m.id === params.id);
+export async function generateMetadata({ params }: PageProps) {
+  const { id } = await params;
+  const model = cadModels.find((m) => m.id === id);
   if (!model) return {};
   return {
     title: `${model.name} — CAD`,
@@ -18,8 +21,9 @@ export function generateMetadata({ params }: { params: { id: string } }) {
   };
 }
 
-export default function CadDetailPage({ params }: { params: { id: string } }) {
-  const model = cadModels.find((m) => m.id === params.id);
+export default async function CadDetailPage({ params }: PageProps) {
+  const { id } = await params;
+  const model = cadModels.find((m) => m.id === id);
   if (!model) notFound();
 
   return (

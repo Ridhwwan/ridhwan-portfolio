@@ -13,20 +13,8 @@ export type CadModel = {
   color: string;
 };
 
-/** Models listed newest-first (reverse chronological). */
+/** Models listed newest-first (order given to Claude). */
 export const cadModels: CadModel[] = [
-  {
-    id: "curved-stack",
-    name: "Curved Stack",
-    thumbnail: "/cad/curved-stack/iso.png",
-    views: [
-      { src: "/cad/curved-stack/iso.png", alt: "Shaded isometric" },
-      { src: "/cad/curved-stack/front.png", alt: "Front profile" },
-      { src: "/cad/curved-stack/wireframe.png", alt: "Wireframe isometric" },
-    ],
-    link: "https://cad.onshape.com/documents/09f8fe063147303884b98fbe/w/c2171cde4d1b441b9eb7bfef/e/472360a6c41c229f0a482941?renderMode=0&leftPanel=false&uiState=6b0b03c37bc1d466f7b5a752",
-    color: "#95a5a6",
-  },
   {
     id: "pivot-flange",
     name: "Pivot Flange",
@@ -67,6 +55,18 @@ export const cadModels: CadModel[] = [
     link: "https://cad.onshape.com/documents/44804a9e7ec250d3e11bf590/w/d12da28f8f701fc2932041ce/e/8d4d156a3b31c1126862e2f4?renderMode=0&uiState=6b0d7ccba3af4a0fa655e9f2",
     drawingLink: "https://cad.onshape.com/documents/44804a9e7ec250d3e11bf590/w/d12da28f8f701fc2932041ce/e/cf88040c16dc37be19980d86",
     color: "#7f8c8d",
+  },
+  {
+    id: "curved-stack",
+    name: "Curved Stack",
+    thumbnail: "/cad/curved-stack/iso.png",
+    views: [
+      { src: "/cad/curved-stack/iso.png", alt: "Shaded isometric" },
+      { src: "/cad/curved-stack/front.png", alt: "Front profile" },
+      { src: "/cad/curved-stack/wireframe.png", alt: "Wireframe isometric" },
+    ],
+    link: "https://cad.onshape.com/documents/09f8fe063147303884b98fbe/w/c2171cde4d1b441b9eb7bfef/e/472360a6c41c229f0a482941?renderMode=0&leftPanel=false&uiState=6b0b03c37bc1d466f7b5a752",
+    color: "#95a5a6",
   },
   {
     id: "simple-pin",
