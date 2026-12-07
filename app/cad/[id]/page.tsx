@@ -1,0 +1,43 @@
+import { notFound } from "next/navigation";
+import Link from "next/link";
+import { ChevronLeft } from "lucide-react";
+import { cadModels } from "@/lib/cad-models";
+import CadDetailView from "@/components/cad/CadDetailView";
+import styles from "./page.module.css";
+
+export function generateStaticParams() {
+  return cadModels.map((m) => ({ id: m.id }));
+}
+
+export function generateMetadata({ params }: { params: { id: string } }) {
+  const model = cadModels.find((m) => m.id === params.id);
+  if (!model) return {};
+  return {
+    title: `${model.name} — CAD`,
+    description: `${model.name} 3D model on Onshape`,
+  };
+}
+
+export default function CadDetailPage({ params }: { params: { id: string } }) {
+  const model = cadModels.find((m) => m.id === params.id);
+  if (!model) notFound();
+
+  return (
+    <div className="wrap">
+      <div className={styles.page}>
+        <Link href="/cad" className={styles.back}>
+          <ChevronLeft size={16} /> Back to gallery
+        </Link>
+
+        <div className={styles.header}>
+          <h1 className={styles.title}>{model.name}</h1>
+          {model.drawingLink && (
+            <span className={styles.badge}>Drawing dimension</span>
+          )}
+        </div>
+
+        <CadDetailView model={model} />
+      </div>
+    </div>
+  );
+}

@@ -6,13 +6,17 @@ import { useActivePreview } from "@/components/playground/useActivePreview";
 import type { CadModel } from "@/lib/cad-models";
 import styles from "./CadCard.module.css";
 
+type Props = {
+  model: CadModel;
+  onClick?: () => void;
+};
+
 /**
- * A card for one CAD model. Shows the thumbnail centred on a tinted
- * background. Small view-switcher chips let visitors flip between
- * perspectives without leaving the page. The whole card links to
- * the Onshape document.
+ * A card for one CAD model. Clicking the card opens a modal overlay
+ * (via the onClick prop). View-switcher chips let visitors flip between
+ * perspectives without leaving the grid.
  */
-export default function CadCard({ model }: { model: CadModel }) {
+export default function CadCard({ model, onClick }: Props) {
   const ref = useRef<HTMLElement>(null);
   const active = useActivePreview(ref);
   const [viewIdx, setViewIdx] = useState(0);
@@ -21,7 +25,14 @@ export default function CadCard({ model }: { model: CadModel }) {
   return (
     <li className={styles.card}>
       <article ref={ref} data-active={active || undefined} data-lily>
-        <div className={styles.thumb} style={{ background: `color-mix(in srgb, ${model.color} 12%, var(--tile))` }}>
+        <div
+          className={styles.thumb}
+          style={{ background: `color-mix(in srgb, ${model.color} 12%, var(--tile))` }}
+          onClick={onClick}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") onClick?.(); }}
+        >
           <Image
             src={current.src}
             alt={`${model.name} — ${current.alt}`}
@@ -33,12 +44,14 @@ export default function CadCard({ model }: { model: CadModel }) {
 
         <div className={styles.text}>
           <h3 className={styles.name}>
-            <a href={model.link} target="_blank" rel="noopener noreferrer">{model.name}</a>
+            <button type="button" className={styles.nameBtn} onClick={onClick}>
+              {model.name}
+            </button>
           </h3>
           <div className={styles.meta}>
             <p className={styles.label}>CAD model · Onshape</p>
             {model.drawingLink && (
-              <span className={styles.badge}>Dimensions</span>
+              <span className={styles.badge}>Drawing dimension</span>
             )}
           </div>
           {model.drawingLink && (
