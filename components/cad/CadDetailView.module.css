@@ -120,7 +120,7 @@
 /* ── Mobile: stack layout ── */
 @media (max-width: 620px) {
   .viewer {
-    flex-direction: column-reverse; /* image on top, thumbs below */
+    flex-direction: column; /* image on top, thumbs below */
   }
 
   .thumbCol {

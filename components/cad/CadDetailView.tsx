@@ -112,27 +112,6 @@ export default function CadDetailView({ model }: { model: CadModel }) {
   return (
     <div className={styles.detail}>
       <div className={styles.viewer}>
-        {/* Vertical thumbnails — side (desktop), bottom (mobile) */}
-        {views.length > 1 && (
-          <div className={styles.thumbCol}>
-            {views.map((v, i) => (
-              <button
-                key={v.src}
-                type="button"
-                className={styles.thumb}
-                data-selected={i === viewIdx || undefined}
-                onClick={() => goTo(i)}
-                aria-label={v.alt}
-                style={{
-                  background: `color-mix(in srgb, ${model.color} 8%, var(--tile))`,
-                }}
-              >
-                <Image src={v.src} alt="" width={64} height={64} sizes="64px" />
-              </button>
-            ))}
-          </div>
-        )}
-
         {/* Main image area */}
         <div
           ref={imgAreaRef}
@@ -155,6 +134,27 @@ export default function CadDetailView({ model }: { model: CadModel }) {
             />
           </div>
         </div>
+
+        {/* Vertical thumbnails — right side (desktop), bottom (mobile) */}
+        {views.length > 1 && (
+          <div className={styles.thumbCol}>
+            {views.map((v, i) => (
+              <button
+                key={v.src}
+                type="button"
+                className={styles.thumb}
+                data-selected={i === viewIdx || undefined}
+                onClick={() => goTo(i)}
+                aria-label={v.alt}
+                style={{
+                  background: `color-mix(in srgb, ${model.color} 8%, var(--tile))`,
+                }}
+              >
+                <Image src={v.src} alt="" width={64} height={64} sizes="64px" />
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Action buttons */}
