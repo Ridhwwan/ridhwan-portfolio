@@ -7,6 +7,8 @@ export type CadModel = {
   views: { src: string; alt: string }[];
   /** Onshape shareable link — opens in a new tab. */
   link: string;
+  /** Onshape drawing link — opens the dimension drawing in Onshape. */
+  drawingLink?: string;
   /** Dominant colour of the model, used to tint the card background. */
   color: string;
 };
@@ -121,8 +123,10 @@ export const cadModels: CadModel[] = [
       { src: "/cad/pipe-saddle-clamp/front.png", alt: "Front view" },
       { src: "/cad/pipe-saddle-clamp/side.png", alt: "Side profile" },
       { src: "/cad/pipe-saddle-clamp/wireframe.png", alt: "Wireframe isometric" },
+      { src: "/cad/pipe-saddle-clamp/drawing.png", alt: "Dimension drawing" },
     ],
     link: "https://cad.onshape.com/documents/44804a9e7ec250d3e11bf590/w/d12da28f8f701fc2932041ce/e/8d4d156a3b31c1126862e2f4?renderMode=0&uiState=6b0d7ccba3af4a0fa655e9f2",
+    drawingLink: "https://cad.onshape.com/documents/44804a9e7ec250d3e11bf590/w/d12da28f8f701fc2932041ce/e/cf88040c16dc37be19980d86",
     color: "#7f8c8d",
   },
   {

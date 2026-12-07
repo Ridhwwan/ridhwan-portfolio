@@ -61,12 +61,46 @@
   text-decoration-thickness: 2px;
 }
 
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .label {
   margin: 0;
   font-size: var(--fs-label);
   letter-spacing: var(--label-tracking);
   text-transform: var(--label-case);
   color: var(--ink-soft);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.drawingLink {
+  position: relative;
+  z-index: 2;
+  font-size: var(--fs-label);
+  letter-spacing: var(--label-tracking);
+  color: var(--ink-soft);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.drawingLink:hover {
+  color: var(--ink);
 }
 
 /* View gallery strip */

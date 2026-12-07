@@ -35,7 +35,23 @@ export default function CadCard({ model }: { model: CadModel }) {
           <h3 className={styles.name}>
             <a href={model.link} target="_blank" rel="noopener noreferrer">{model.name}</a>
           </h3>
-          <p className={styles.label}>CAD model · Onshape</p>
+          <div className={styles.meta}>
+            <p className={styles.label}>CAD model · Onshape</p>
+            {model.drawingLink && (
+              <span className={styles.badge}>Dimensions</span>
+            )}
+          </div>
+          {model.drawingLink && (
+            <a
+              href={model.drawingLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.drawingLink}
+              onClick={(e) => e.stopPropagation()}
+            >
+              View drawing ↗
+            </a>
+          )}
         </div>
 
         {model.views.length > 1 && (
