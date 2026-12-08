@@ -53,6 +53,9 @@ export default function CadCard({ model, onClick }: Props) {
             {model.drawingLink && (
               <span className={styles.badge}>Drawing dimension</span>
             )}
+            {model.tags?.map((tag) => (
+              <span key={tag} className={styles.badge}>{tag}</span>
+            ))}
           </div>
           {model.drawingLink && (
             <a

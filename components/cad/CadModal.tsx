@@ -43,6 +43,9 @@ export default function CadModal({ model, onClose }: Props) {
             {model.drawingLink && (
               <span className={styles.badge}>Drawing dimension</span>
             )}
+            {model.tags?.map((tag) => (
+              <span key={tag} className={styles.badge}>{tag}</span>
+            ))}
           </div>
           <div className={styles.headerRight}>
             <Link

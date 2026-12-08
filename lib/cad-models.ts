@@ -11,10 +11,29 @@ export type CadModel = {
   drawingLink?: string;
   /** Dominant colour of the model, used to tint the card background. */
   color: string;
+  /** Optional tags shown as badges on the card and modal. */
+  tags?: string[];
 };
 
 /** Models listed newest-first (order given to Claude). */
 export const cadModels: CadModel[] = [
+  {
+    id: "perfume-bottle",
+    name: "Perfume Bottle",
+    thumbnail: "/cad/perfume-bottle/glass-iso.png",
+    views: [
+      { src: "/cad/perfume-bottle/glass-iso.png", alt: "Perfume glass shaded isometric" },
+      { src: "/cad/perfume-bottle/glass-front.png", alt: "Perfume glass shaded front" },
+      { src: "/cad/perfume-bottle/glass-wireframe.png", alt: "Perfume glass wireframe front" },
+      { src: "/cad/perfume-bottle/glass-iso2.png", alt: "Perfume glass translucent isometric" },
+      { src: "/cad/perfume-bottle/base-iso.png", alt: "Perfume base cover shaded isometric" },
+      { src: "/cad/perfume-bottle/base-wireframe.png", alt: "Perfume base cover wireframe" },
+      { src: "/cad/perfume-bottle/base-side.png", alt: "Perfume base cover side profile" },
+    ],
+    link: "https://cad.onshape.com/documents/8c51ed8f82faeb6ee7e1fa3a/w/53cf9d5bff5d7e0ada1ee90e/e/5fed2f73e348d50736f7b006?renderMode=0&uiState=6b185709d018d85d8e6ffb25",
+    color: "#1a3a7c",
+    tags: ["Multi-parts"],
+  },
   {
     id: "pivot-flange",
     name: "Pivot Flange",

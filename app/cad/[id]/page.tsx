@@ -38,6 +38,9 @@ export default async function CadDetailPage({ params }: PageProps) {
           {model.drawingLink && (
             <span className={styles.badge}>Drawing dimension</span>
           )}
+          {model.tags?.map((tag) => (
+            <span key={tag} className={styles.badge}>{tag}</span>
+          ))}
         </div>
 
         <CadDetailView model={model} />
