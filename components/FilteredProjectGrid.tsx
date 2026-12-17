@@ -25,7 +25,7 @@ const TABS: WorkCategory[] = ["All", "Product design", "Consumer product", "CAD"
 /** Extract the latest year from a string like "2024 – 2026".
  *  "present" counts as the current year + 1 so ongoing projects sort first. */
 function latestYear(years: string): number {
-  if (/present/i.test(years)) return new Date().getFullYear() + 1;
+  if (/present/i.test(years)) return 9999;
   const nums = years.match(/\d{4}/g);
   if (!nums) return 0;
   return Math.max(...nums.map(Number));
