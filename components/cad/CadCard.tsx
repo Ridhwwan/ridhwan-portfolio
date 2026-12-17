@@ -48,6 +48,9 @@ export default function CadCard({ model, onClick }: Props) {
               {model.name}
             </button>
           </h3>
+          {model.description && (
+            <p className={styles.description}>{model.description}</p>
+          )}
           <div className={styles.meta}>
             <p className={styles.label}>CAD model · Onshape</p>
             {model.drawingLink && (

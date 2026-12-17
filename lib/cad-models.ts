@@ -1,6 +1,8 @@
 export type CadModel = {
   id: string;
   name: string;
+  /** One line describing the model. */
+  description: string;
   /** The best isometric/3D thumbnail for the card. */
   thumbnail: string;
   /** All available views for a gallery or lightbox. */
@@ -20,6 +22,7 @@ export const cadModels: CadModel[] = [
   {
     id: "shark-arm",
     name: "Shark Arm",
+    description: "A mechanical linkage arm with a keyed shaft and pivot joints.",
     thumbnail: "/cad/shark-arm/iso.png",
     views: [
       { src: "/cad/shark-arm/iso.png", alt: "Shaded isometric" },
@@ -34,6 +37,7 @@ export const cadModels: CadModel[] = [
   {
     id: "perfume-bottle",
     name: "Perfume Bottle",
+    description: "A faceted glass perfume bottle with a fitted base cover.",
     thumbnail: "/cad/perfume-bottle/glass-iso.png",
     views: [
       { src: "/cad/perfume-bottle/glass-iso.png", alt: "Perfume glass shaded isometric" },
@@ -51,6 +55,7 @@ export const cadModels: CadModel[] = [
   {
     id: "pivot-flange",
     name: "Pivot Flange",
+    description: "A flanged mounting plate with a central pivot bore and bolt holes.",
     thumbnail: "/cad/pivot-flange/iso.png",
     views: [
       { src: "/cad/pivot-flange/iso.png", alt: "Shaded isometric" },
@@ -64,6 +69,7 @@ export const cadModels: CadModel[] = [
   {
     id: "post-cap",
     name: "Post Cap",
+    description: "A decorative cap that fits over a fence or railing post.",
     thumbnail: "/cad/post-cap/iso.png",
     views: [
       { src: "/cad/post-cap/iso.png", alt: "Shaded isometric" },
@@ -77,6 +83,7 @@ export const cadModels: CadModel[] = [
   {
     id: "pipe-saddle-clamp",
     name: "Pipe Saddle Clamp",
+    description: "A U-bolt saddle clamp for securing pipes to a flat surface.",
     thumbnail: "/cad/pipe-saddle-clamp/iso.png",
     views: [
       { src: "/cad/pipe-saddle-clamp/iso.png", alt: "Shaded isometric" },
@@ -92,6 +99,7 @@ export const cadModels: CadModel[] = [
   {
     id: "curved-stack",
     name: "Curved Stack",
+    description: "A set of stacked curved plates with uniform spacing.",
     thumbnail: "/cad/curved-stack/iso.png",
     views: [
       { src: "/cad/curved-stack/iso.png", alt: "Shaded isometric" },
@@ -104,6 +112,7 @@ export const cadModels: CadModel[] = [
   {
     id: "simple-pin",
     name: "Simple Pin",
+    description: "A cylindrical dowel pin with a chamfered end and head cap.",
     thumbnail: "/cad/simple-pin/iso.png",
     views: [
       { src: "/cad/simple-pin/iso.png", alt: "Shaded isometric" },
@@ -117,6 +126,7 @@ export const cadModels: CadModel[] = [
   {
     id: "horse-shoe",
     name: "Horse Shoe",
+    description: "A traditional horseshoe with nail holes and toe clip.",
     thumbnail: "/cad/horse-shoe/iso.png",
     views: [
       { src: "/cad/horse-shoe/iso.png", alt: "Shaded isometric" },
@@ -130,6 +140,7 @@ export const cadModels: CadModel[] = [
   {
     id: "sink-drain-washer",
     name: "Sink Drain Washer",
+    description: "A flat rubber washer sized for a standard sink drain fitting.",
     thumbnail: "/cad/sink-drain-washer/iso.png",
     views: [
       { src: "/cad/sink-drain-washer/iso.png", alt: "Shaded isometric" },
@@ -143,6 +154,7 @@ export const cadModels: CadModel[] = [
   {
     id: "spray-bottle-lid",
     name: "Lid For Spray Bottle",
+    description: "A threaded screw cap with an inner seal ring for a spray bottle.",
     thumbnail: "/cad/spray-bottle-lid/iso.png",
     views: [
       { src: "/cad/spray-bottle-lid/iso.png", alt: "Shaded isometric with ring" },
@@ -156,6 +168,7 @@ export const cadModels: CadModel[] = [
   {
     id: "letter-t",
     name: "Letter T",
+    description: "An extruded block letter T with rounded edges.",
     thumbnail: "/cad/letter-t/iso.png",
     views: [
       { src: "/cad/letter-t/iso.png", alt: "Isometric view" },
@@ -167,6 +180,7 @@ export const cadModels: CadModel[] = [
   {
     id: "phone-stand",
     name: "Phone Stand",
+    description: "An angled desktop stand with a cradle lip for holding a phone upright.",
     thumbnail: "/cad/phone-stand/iso.png",
     views: [
       { src: "/cad/phone-stand/iso.png", alt: "Isometric view" },
@@ -180,6 +194,7 @@ export const cadModels: CadModel[] = [
   {
     id: "table-tray",
     name: "Table Tray",
+    description: "A shallow rectangular tray with raised edges for a tabletop.",
     thumbnail: "/cad/table-tray/iso.png",
     views: [
       { src: "/cad/table-tray/iso.png", alt: "Isometric view" },
@@ -192,6 +207,7 @@ export const cadModels: CadModel[] = [
   {
     id: "clamp-base",
     name: "Clamp Base",
+    description: "A flat base plate with a vertical clamp jaw and bolt slot.",
     thumbnail: "/cad/clamp-base/iso.png",
     views: [
       { src: "/cad/clamp-base/iso.png", alt: "Isometric view" },

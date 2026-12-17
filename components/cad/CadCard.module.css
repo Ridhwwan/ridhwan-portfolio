@@ -56,6 +56,13 @@
   text-decoration-thickness: 2px;
 }
 
+.description {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
 .meta {
   display: flex;
   align-items: center;

@@ -40,12 +40,17 @@ export default function CadModal({ model, onClose }: Props) {
         <div className={styles.header}>
           <div className={styles.headerLeft}>
             <h3 className={styles.title}>{model.name}</h3>
-            {model.drawingLink && (
-              <span className={styles.badge}>Drawing dimension</span>
+            {model.description && (
+              <p className={styles.description}>{model.description}</p>
             )}
-            {model.tags?.map((tag) => (
-              <span key={tag} className={styles.badge}>{tag}</span>
-            ))}
+            <div className={styles.badges}>
+              {model.drawingLink && (
+                <span className={styles.badge}>Drawing dimension</span>
+              )}
+              {model.tags?.map((tag) => (
+                <span key={tag} className={styles.badge}>{tag}</span>
+              ))}
+            </div>
           </div>
           <div className={styles.headerRight}>
             <Link
