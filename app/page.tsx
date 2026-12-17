@@ -10,7 +10,7 @@ export default function Home() {
       <SectionIntro
         as="h1"
         layout="stacked"
-        label="Product designer and front-end developer"
+        label="Product designer, developer, and CAD engineer"
         title="I build scalable products that feel natural to use."
         text="Currently building BentoSMS at Bento Development. Previously designed for SOS Express, Alveum, Cendmate and Monievend."
         action={<ButtonLink href="/contact" variant="outline">Let&rsquo;s talk</ButtonLink>}
