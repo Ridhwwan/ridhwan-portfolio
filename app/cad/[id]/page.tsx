@@ -34,13 +34,18 @@ export default async function CadDetailPage({ params }: PageProps) {
         </Link>
 
         <div className={styles.header}>
-          <h1 className={styles.title}>{model.name}</h1>
-          {model.drawingLink && (
-            <span className={styles.badge}>Drawing dimension</span>
+          <div className={styles.titleRow}>
+            <h1 className={styles.title}>{model.name}</h1>
+            {model.drawingLink && (
+              <span className={styles.badge}>Drawing dimension</span>
+            )}
+            {model.tags?.map((tag) => (
+              <span key={tag} className={styles.badge}>{tag}</span>
+            ))}
+          </div>
+          {model.description && (
+            <p className={styles.description}>{model.description}</p>
           )}
-          {model.tags?.map((tag) => (
-            <span key={tag} className={styles.badge}>{tag}</span>
-          ))}
         </div>
 
         <CadDetailView model={model} />
