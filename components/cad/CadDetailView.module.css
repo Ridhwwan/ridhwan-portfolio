@@ -45,8 +45,9 @@
 /* ── Main image ── */
 .mainImg {
   aspect-ratio: 1;
-  flex: none;
-  height: 100%;
+  flex: 1;
+  min-width: 0;
+  max-height: 100%;
   border-radius: var(--radius);
   overflow: hidden;
   position: relative;
