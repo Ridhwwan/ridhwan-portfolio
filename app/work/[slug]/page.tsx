@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Study from "@/components/study/Study";
 import TypeTester from "@/components/type/TypeTester";
+import HeroCarousel from "@/components/study/HeroCarousel";
 import { caseStudies, getProject, publishedStudies } from "@/lib/projects";
 import { STUDIES } from "@/lib/studies";
+import { miog1Slides } from "@/lib/miog1-slides";
 
 export function generateStaticParams() {
   return caseStudies.map((p) => ({ slug: p.slug }));
@@ -30,6 +32,9 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
   const i = publishedStudies.indexOf(p);
   const n = publishedStudies[(i + 1) % publishedStudies.length];
   const next = n && n !== p ? { href: `/work/${n.slug}`, title: n.short } : undefined;
-  const heroContent = slug === "koreanfirst" ? <TypeTester /> : undefined;
+  const heroContent =
+    slug === "koreanfirst" ? <TypeTester /> :
+    slug === "miog1" ? <HeroCarousel slides={miog1Slides} /> :
+    undefined;
   return <Study study={STUDIES[slug]} next={next} heroContent={heroContent} />;
 }
