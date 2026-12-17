@@ -28,6 +28,17 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "bentosms",
+    platform: "Web app",
+    title: "Bento School Management System",
+    short: "BentoSMS",
+    years: "2024 – present",
+    featured: true,
+    summary: "A multi-portal school management system for Nigerian secondary schools.",
+    cover: F("bentosms-cover.webp"),
+    theme: { stage: "#E6EFE9", paper: "#F5F7F5" },
+  },
+  {
     slug: "miog1",
     platform: "Hardware",
     title: "MIO-G1 swimming goggles",
@@ -60,17 +71,6 @@ export const projects: Project[] = [
       "A three-way logistics platform connecting customers, couriers and the business owner in real time.",
     cover: F("MQ8E3kGVYFWWlz4cvRrpnkNwk.png"),
     theme: { stage: "#0F1B4C", paper: "#F6F7FB" },
-  },
-  {
-    slug: "bentosms",
-    platform: "Web app",
-    title: "Bento School Management System",
-    short: "BentoSMS",
-    years: "2024 – present",
-    featured: true,
-    summary: "A multi-portal school management system for Nigerian secondary schools.",
-    cover: F("bentosms-cover.webp"),
-    theme: { stage: "#E6EFE9", paper: "#F5F7F5" },
   },
   {
     slug: "cendmate",
