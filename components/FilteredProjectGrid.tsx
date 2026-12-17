@@ -2,13 +2,14 @@
 
 import { useState, useMemo } from "react";
 import ProjectCard from "./ProjectCard";
+import CadGrid from "@/components/cad/CadGrid";
 import FilterChips from "@/components/ui/FilterChips";
 import WorkToolbar from "@/components/ui/WorkToolbar";
 import type { SortOption } from "@/components/ui/WorkToolbar";
 import type { Project } from "@/lib/projects";
 import styles from "./ProjectGrid.module.css";
 
-export type WorkCategory = "All" | "Product design" | "Consumer product";
+export type WorkCategory = "All" | "Product design" | "Consumer product" | "CAD";
 
 /** Map each project slug to a category. */
 const CATEGORY_MAP: Record<string, WorkCategory> = {
@@ -19,7 +20,7 @@ function getCategory(p: Project): WorkCategory {
   return CATEGORY_MAP[p.slug] ?? "Product design";
 }
 
-const TABS: WorkCategory[] = ["All", "Product design", "Consumer product"];
+const TABS: WorkCategory[] = ["All", "Product design", "Consumer product", "CAD"];
 
 /** Extract the latest year from a string like "2024 – 2026". */
 function latestYear(years: string): number {
@@ -52,6 +53,16 @@ export default function FilteredProjectGrid({ projects }: Props) {
   const [active, setActive] = useState<string>("All");
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState<SortOption>("newest");
+
+  // When CAD tab is active, delegate to CadGrid (it has its own search/sort)
+  if (active === "CAD") {
+    return (
+      <>
+        <FilterChips label="Filter projects" options={TABS} value={active} onChange={setActive} />
+        <CadGrid />
+      </>
+    );
+  }
 
   // Filter by tab
   const tabFiltered =
