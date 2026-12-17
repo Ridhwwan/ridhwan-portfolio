@@ -18,6 +18,20 @@ export type CadModel = {
 /** Models listed newest-first (order given to Claude). */
 export const cadModels: CadModel[] = [
   {
+    id: "shark-arm",
+    name: "Shark Arm",
+    thumbnail: "/cad/shark-arm/iso.png",
+    views: [
+      { src: "/cad/shark-arm/iso.png", alt: "Shaded isometric" },
+      { src: "/cad/shark-arm/drawing.png", alt: "Dimension drawing" },
+      { src: "/cad/shark-arm/front.png", alt: "Front view" },
+      { src: "/cad/shark-arm/iso2.png", alt: "Shaded isometric alternate angle" },
+    ],
+    link: "https://cad.onshape.com/documents/4ac670730bd8f853bb836600/w/d06f4a4682abb48eeb1b621f/e/8ac5fc44653c9e35e58f436c?renderMode=0&uiState=6b1c3a9232b6ddc104a7bb37",
+    drawingLink: "https://cad.onshape.com/documents/4ac670730bd8f853bb836600/w/d06f4a4682abb48eeb1b621f/e/8ac5fc44653c9e35e58f436c?renderMode=0&uiState=6b1c3a9232b6ddc104a7bb37",
+    color: "#5a6a7a",
+  },
+  {
     id: "perfume-bottle",
     name: "Perfume Bottle",
     thumbnail: "/cad/perfume-bottle/glass-iso.png",
