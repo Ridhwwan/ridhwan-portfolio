@@ -23,6 +23,8 @@ export type Project = {
   featured?: boolean;
   external?: string; // card links out instead of to its case study (the study may still exist as an unlinked draft)
   cover?: string;
+  /** Optional second image the card fades to on hover. */
+  coverHover?: string;
   theme: Theme;
 };
 
@@ -46,7 +48,7 @@ export const projects: Project[] = [
     years: "2024 – 2026",
     featured: true,
     summary: "Swim goggles that let visually impaired people keep their prescription glasses on in the water.",
-    cover: F("miog1-v21-sheet1-assembly.png"),
+    cover: F("miog1-exploded-cover.png"),
     theme: { stage: "#0B4F6C", paper: "#EAF7FA" },
   },
   {
@@ -80,7 +82,8 @@ export const projects: Project[] = [
     years: "2023",
     summary:
       "Text-message-simple transfers from Canada to West Africa.",
-    cover: F("oA2h9vxHayjXzLXibcFwPtrrLGE.png"),
+    cover: F("cendmate-cover.png"),
+    coverHover: F("cendmate-cover-hover.png"),
     theme: { stage: "#0D3B35", paper: "#F3F8F5" },
   },
   {
@@ -100,7 +103,7 @@ export const projects: Project[] = [
     short: "Monievend",
     years: "2022 – 2023",
     summary: "Bill payments, transfers and airtime for Nigerian businesses, with or without internet.",
-    cover: F("JdxwqHkpxOghILSJfELqMQLxQzE.png"),
+    cover: F("nKsKHdoGX0hof1MT6WcRXyyHNKs.png"),
     theme: { stage: "#2B3A1F", paper: "#C9D4AE" },
   },
   {

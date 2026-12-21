@@ -911,14 +911,43 @@
   "base": "/work/img/opt/cVyYqONeFAGRlxAbaJcsl2SWQ64"
  },
  "/work/img/cad-collage.png": {
-  "w": 1200,
+  "w": 800,
   "h": 800,
   "widths": [
    480,
-   960,
-   1200
+   800
   ],
   "base": "/work/img/opt/cad-collage"
+ },
+ "/work/img/cendmate-cover-hover.png": {
+  "w": 1600,
+  "h": 1664,
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "base": "/work/img/opt/cendmate-cover-hover"
+ },
+ "/work/img/cendmate-cover.png": {
+  "w": 1600,
+  "h": 1664,
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "base": "/work/img/opt/cendmate-cover"
+ },
+ "/work/img/cendmate-hero.png": {
+  "w": 2000,
+  "h": 1120,
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "base": "/work/img/opt/cendmate-hero"
  },
  "/work/img/ciBgi0f1zWpAwOpPzeOlCmT80o.png": {
   "w": 1920,
@@ -1115,6 +1144,16 @@
    1600
   ],
   "base": "/work/img/opt/miog1-cover-sketch"
+ },
+ "/work/img/miog1-exploded-cover.png": {
+  "w": 1600,
+  "h": 1664,
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "base": "/work/img/opt/miog1-exploded-cover"
  },
  "/work/img/miog1-model-step1.png": {
   "w": 1760,

@@ -25,7 +25,7 @@ export const cendmate: Study = {
       { label: "Interactive prototype", href: "https://www.figma.com/proto/PaEukh0E9zaZSSzG9OeRm6/Cendmate--Copy-?node-id=340-5787&viewport=215%2C-242%2C0.13&t=fYHzGsCOMD0ozhVv-0&scaling=scale-down&content-scaling=fixed&starting-point-node-id=340%3A5862&show-proto-sidebar=1" },
       { label: "Cendmate on the App Store", href: "https://apps.apple.com/us/app/cendmate/id6748617937" },
     ],
-    image: { src: F("JRnklZy5JjM4ee46ncyuOdRC6r8.png"), alt: "Cendmate: send money from Canada to Africa as fast as a text message" },
+    image: { src: F("cendmate-hero.png"), alt: "Three Cendmate screens: an onboarding slide, the home screen with accounts and transactions, and a successful transaction" },
   },
   sections: [
     {

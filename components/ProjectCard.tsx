@@ -29,7 +29,14 @@ export default function ProjectCard({ p, priority = false }: { p: Project; prior
     <SmartLink className={styles.card} href={href}>
       <div className={styles.media} style={{ background: p.theme.stage }}>
         {p.cover ? (
-          <Img src={p.cover} sizes="(max-width: 620px) 100vw, (max-width: 1000px) 50vw, 33vw" priority={priority} />
+          <>
+            <Img src={p.cover} sizes="(max-width: 620px) 100vw, (max-width: 1000px) 50vw, 33vw" priority={priority} />
+            {p.coverHover && (
+              <span className={styles.swap} aria-hidden>
+                <Img src={p.coverHover} sizes="(max-width: 620px) 100vw, (max-width: 1000px) 50vw, 33vw" />
+              </span>
+            )}
+          </>
         ) : p.slug === "bentosms" ? (
           <img src="/work/bentosms-logo.png" alt="" className={styles.logo} />
         ) : (
