@@ -153,6 +153,20 @@ export const cadModels: CadModel[] = [
     color: "#7f8c8d",
   },
   {
+    id: "rocket-with-shaft",
+    name: "Rocket With Shaft",
+    description: "A threaded cylindrical shaft with a conical flange base, used in valve assemblies, plunger mechanisms, and guided actuation systems.",
+    thumbnail: "/cad/rocket-with-shaft/iso.png",
+    views: [
+      { src: "/cad/rocket-with-shaft/iso.png", alt: "Shaded isometric" },
+      { src: "/cad/rocket-with-shaft/front.png", alt: "Shaded front close-up" },
+      { src: "/cad/rocket-with-shaft/wireframe.png", alt: "Wireframe isometric" },
+      { src: "/cad/rocket-with-shaft/wireframe-front.png", alt: "Wireframe front" },
+    ],
+    link: "https://cad.onshape.com/documents/9ca2388717f44bf22d436130/w/e63df98e5f72e44ac210e619/e/06ee1d1cf4adb68b9b5f1bbd?renderMode=0&uiState=6b294725ad51bc5136cc918a",
+    color: "#4a5568",
+  },
+  {
     id: "sink-drain-washer",
     name: "Sink Drain Washer",
     description: "A flat rubber washer sized for a standard sink drain fitting, used to create a watertight seal between the drain and basin.",
