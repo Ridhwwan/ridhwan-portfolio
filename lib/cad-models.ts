@@ -20,6 +20,24 @@ export type CadModel = {
 /** Models listed newest-first (order given to Claude). */
 export const cadModels: CadModel[] = [
   {
+    id: "left-hand-bracket",
+    name: "Left Hand Bracket",
+    description: "A U shaped mounting bracket with a cylindrical boss, through hole, and slotted mounting tabs, used in linkage supports, sensor mounts, and actuator housings.",
+    thumbnail: "/cad/left-hand-bracket/iso.png",
+    views: [
+      { src: "/cad/left-hand-bracket/iso.png", alt: "Shaded isometric" },
+      { src: "/cad/left-hand-bracket/front.png", alt: "Shaded front view" },
+      { src: "/cad/left-hand-bracket/right.png", alt: "Shaded right side" },
+      { src: "/cad/left-hand-bracket/back.png", alt: "Shaded back view" },
+      { src: "/cad/left-hand-bracket/wireframe-transparent.png", alt: "Wireframe transparent isometric" },
+      { src: "/cad/left-hand-bracket/wireframe.png", alt: "Wireframe isometric" },
+      { src: "/cad/left-hand-bracket/iso2.png", alt: "Shaded isometric alternate angle" },
+      { src: "/cad/left-hand-bracket/planes.png", alt: "Isometric with reference planes" },
+    ],
+    link: "https://cad.onshape.com/documents/26280b586935be143649ae8a/w/c3810733f3fda1cc46ba9cf4/e/54dbfa9b2e54de15a35db3bc?renderMode=0&uiState=6b294879f57bf1d8282cd611",
+    color: "#3d4451",
+  },
+  {
     id: "stepped-shaft",
     name: "Stepped Shaft",
     description: "A multi-diameter stepped shaft with shoulder transitions and reduced end sections, used in gearboxes, motor drives, and bearing assemblies.",
