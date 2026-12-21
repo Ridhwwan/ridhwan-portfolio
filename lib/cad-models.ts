@@ -20,6 +20,21 @@ export type CadModel = {
 /** Models listed newest-first (order given to Claude). */
 export const cadModels: CadModel[] = [
   {
+    id: "stepped-shaft",
+    name: "Stepped Shaft",
+    description: "A multi-diameter stepped shaft with shoulder transitions and reduced end sections, used in gearboxes, motor drives, and bearing assemblies.",
+    thumbnail: "/cad/stepped-shaft/iso.png",
+    views: [
+      { src: "/cad/stepped-shaft/iso.png", alt: "Shaded isometric" },
+      { src: "/cad/stepped-shaft/drawing.png", alt: "Dimension drawing" },
+      { src: "/cad/stepped-shaft/top.png", alt: "Top view" },
+      { src: "/cad/stepped-shaft/iso2.png", alt: "Shaded isometric alternate angle" },
+    ],
+    link: "https://cad.onshape.com/documents/682d3ca4edf8bff4c87442f9/w/6632f3000b9c297dbc513722/e/e1a64d27ef939a00d523acab?renderMode=3&uiState=6b2946aba3df85008ca8579a",
+    drawingLink: "https://cad.onshape.com/documents/682d3ca4edf8bff4c87442f9/w/6632f3000b9c297dbc513722/e/e1a64d27ef939a00d523acab?renderMode=3&uiState=6b2946aba3df85008ca8579a",
+    color: "#6a7a8a",
+  },
+  {
     id: "shark-arm",
     name: "Shark Arm",
     description: "A mechanical linkage arm with a keyed shaft and pivot joints, used in robotic actuators and industrial automation.",
