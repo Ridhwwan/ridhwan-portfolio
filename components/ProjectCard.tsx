@@ -25,7 +25,7 @@ export default function ProjectCard({ p, priority = false }: { p: Project; prior
   const ref = useRef<HTMLDivElement>(null);
   const hover = useSettledHover(ref);
   return (
-    <div ref={ref} className={styles.pad} data-hover={hover || undefined} data-lily>
+    <div ref={ref} className={styles.pad} data-hover={hover || undefined}>
     <SmartLink className={styles.card} href={href}>
       <div className={styles.media} style={{ background: p.theme.stage }}>
         {p.cover ? (
