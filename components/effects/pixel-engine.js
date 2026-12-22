@@ -1,24 +1,26 @@
 /*
- * Spider-Verse glitch: bold chromatic aberration, chunky displaced
- * slices, and neon colour bursts that follow the cursor — inspired
- * by the dimension-hopping glitch from Spider-Man: Into the Spider-Verse.
+ * Spider-Verse dimension-hopping glitch — v3
  *
- * Inlined into every page by components/effects/WaterRipple.tsx so it
- * starts the moment the HTML arrives. Self-contained: no imports.
+ * Two-layer effect that distorts the ACTUAL PAGE CONTENT:
  *
- * The effect has three layers painted on a single canvas:
- *   1. Displaced colour bands — thick horizontal strips in red, cyan,
- *      magenta, green that jump sideways like a misaligned print.
- *   2. Chromatic aberration halos — the red and blue channels split
- *      outward from the cursor path.
- *   3. Scanline static — thin flickering lines for TV-signal noise.
+ *   1. SVG filter on <html>  — real chromatic aberration (RGB channel
+ *      split) + turbulence displacement that warps text, images,
+ *      everything on screen. The red and blue channels pull apart
+ *      exactly the way they do in the Spider-Verse films.
  *
- * Frame stutter randomly freezes the whole effect for 40-100ms.
+ *   2. Canvas overlay — triangular polygon fragments in the
+ *      Spider-Verse colour palette (reds, cyans, purples, greens)
+ *      scattered around the cursor trail. These are actual triangles,
+ *      not rectangles, matching the geometric-shard look.
+ *
+ * Frame stutter randomly freezes the effect for a comic-book framerate.
  *
  * - Buttons and form fields never trigger the glitch.
  * - Elements marked data-lily drift when the cursor passes.
- * - Touch devices: tap/swipe triggers glitch at the finger.
+ * - Touch: tap/swipe triggers glitch at the finger.
  * - Respects prefers-reduced-motion.
+ *
+ * Inlined by components/effects/WaterRipple.tsx — no imports.
  */
 export function pixelEngine() {
   if (window.__water) return;
@@ -26,28 +28,39 @@ export function pixelEngine() {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var TOUCH = !matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  // ── tuning ──
-  var FADE = 650;                         // ms before glitch dissolves
-  var DROP_MIN = TOUCH ? 24 : 14;         // ms between trail point drops
-  var HEAD_R = 48;                         // radius of glitch zone at cursor (50% up from 32)
-  var TAIL_R = 14;                         // radius at oldest trail point
-  var BAND_H_MIN = 4;                      // thinnest displaced band
-  var BAND_H_MAX = 14;                     // thickest displaced band
-  var CHROMA_SPREAD = 18;                  // max chromatic offset in px
-  var DISPLACE_MAX = 30;                   // max horizontal band shift in px
-  var STUTTER_CHANCE = 0.07;               // probability of a freeze frame
-  var STUTTER_LEN = 60;                    // average freeze duration ms
-  var NO_SPAWN = 'button,.btn,input,textarea,select,label,summary,[contenteditable="true"],[contenteditable=""],[role="button"],[data-no-ripple],dialog';
-  var LILY = "[data-lily]";
+  /* ── tuning ────────────────────────────────────── */
+  var FADE          = 700;
+  var DROP_MIN      = TOUCH ? 24 : 14;
+  var HEAD_R        = 48;          // 50% up from 32
+  var TAIL_R        = 14;
+  var STUTTER_CHANCE = 0.08;
+  var STUTTER_LEN   = 70;
+  var NO_SPAWN      = 'button,.btn,input,textarea,select,label,summary,[contenteditable="true"],[contenteditable=""],[role="button"],[data-no-ripple],dialog';
+  var LILY          = "[data-lily]";
 
-  // Spider-Verse neon palette
-  var NEONS = [
-    "rgba(255,0,80,A)",     // hot pink / red
-    "rgba(0,220,255,A)",    // cyan
-    "rgba(180,0,255,A)",    // purple
-    "rgba(0,255,120,A)",    // neon green
-    "rgba(255,50,0,A)",     // orange-red
-    "rgba(255,0,200,A)",    // magenta
+  /* Chromatic aberration (SVG filter) */
+  var CHROMA_X      = 10;          // max red/blue horizontal offset px
+  var CHROMA_Y      = 4;           // max vertical offset px
+  var DISP_SCALE    = 22;          // max displacement map scale
+  var TURB_FREQ     = "0.007 0.01";
+  var SEED_STEP     = 4;           // change turbulence seed every N frames
+
+  /* Triangular fragment overlay */
+  var TRI_MIN       = 6;
+  var TRI_MAX       = 38;
+  var TRI_PER_ZONE  = 10;
+  var TRI_REACH     = 1.8;
+
+  /* Spider-Verse palette */
+  var PAL = [
+    [255, 20, 60],     // crimson-red
+    [0, 170, 255],     // cyan
+    [130, 0, 220],     // deep purple
+    [0, 240, 100],     // neon green
+    [255, 0, 160],     // hot magenta
+    [50, 0, 110],      // dark purple
+    [0, 90, 255],      // blue
+    [200, 0, 255],     // violet
   ];
 
   function readToken(name, fallback) {
@@ -62,59 +75,136 @@ export function pixelEngine() {
     return (n & 0x7fffffff) / 0x7fffffff;
   }
 
-  function neonAt(idx, alpha) {
-    return NEONS[((idx % NEONS.length) + NEONS.length) % NEONS.length].replace("A", alpha.toFixed(3));
-  }
-
   function init() {
+    var svgNS = "http://www.w3.org/2000/svg";
+
+    /* ── Build SVG chromatic-aberration filter ──────────── */
+    var svg = document.createElementNS(svgNS, "svg");
+    svg.style.cssText = "position:absolute;width:0;height:0;overflow:hidden;pointer-events:none";
+    svg.setAttribute("aria-hidden", "true");
+
+    function fe(tag, a) {
+      var e = document.createElementNS(svgNS, tag);
+      for (var k in a) if (a.hasOwnProperty(k)) e.setAttribute(k, a[k]);
+      return e;
+    }
+
+    var flt = fe("filter", {
+      id: "sv-glitch", x: "-5%", y: "-5%", width: "110%", height: "110%",
+      "color-interpolation-filters": "sRGB"
+    });
+
+    // Turbulence → displacement creates geometric warping
+    var turbEl = fe("feTurbulence", {
+      type: "turbulence", baseFrequency: TURB_FREQ,
+      numOctaves: "2", seed: "0", result: "noise"
+    });
+    var dispEl = fe("feDisplacementMap", {
+      "in": "SourceGraphic", in2: "noise", scale: "0",
+      xChannelSelector: "R", yChannelSelector: "G", result: "warped"
+    });
+
+    // Split warped image into R, G, B channels
+    var rMat = fe("feColorMatrix", {
+      "in": "warped", type: "matrix",
+      values: "1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0", result: "r"
+    });
+    var gMat = fe("feColorMatrix", {
+      "in": "warped", type: "matrix",
+      values: "0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0", result: "g"
+    });
+    var bMat = fe("feColorMatrix", {
+      "in": "warped", type: "matrix",
+      values: "0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0", result: "b"
+    });
+
+    // Offset red and blue channels in opposite directions (green stays put)
+    var rOffEl = fe("feOffset", { "in": "r", dx: "0", dy: "0", result: "rOff" });
+    var gOffEl = fe("feOffset", { "in": "g", dx: "0", dy: "0", result: "gOff" });
+    var bOffEl = fe("feOffset", { "in": "b", dx: "0", dy: "0", result: "bOff" });
+
+    // Recombine channels additively: R + G + B = original when offsets are 0
+    var merge1 = fe("feComposite", {
+      "in": "rOff", in2: "gOff", operator: "arithmetic",
+      k1: "0", k2: "1", k3: "1", k4: "0", result: "rg"
+    });
+    var merge2 = fe("feComposite", {
+      "in": "rg", in2: "bOff", operator: "arithmetic",
+      k1: "0", k2: "1", k3: "1", k4: "0"
+    });
+
+    [turbEl, dispEl, rMat, gMat, bMat, rOffEl, gOffEl, bOffEl, merge1, merge2]
+      .forEach(function (e) { flt.appendChild(e); });
+    var defs = document.createElementNS(svgNS, "defs");
+    defs.appendChild(flt);
+    svg.appendChild(defs);
+    document.body.appendChild(svg);
+
+    /* ── Canvas for triangular fragment shards ──────────── */
     var canvas = document.createElement("canvas");
     canvas.setAttribute("aria-hidden", "true");
-    canvas.style.cssText = "position:fixed;inset:0;width:100vw;height:100vh;z-index:90;pointer-events:none";
+    canvas.style.cssText =
+      "position:fixed;inset:0;width:100vw;height:100vh;z-index:90;pointer-events:none";
     document.body.appendChild(canvas);
     var ctx = canvas.getContext("2d");
 
-    var trail = [];
-    var running = false;
-    var raf = 0;
-    var quiet = 0;
-    var lastDrop = 0;
+    /* ── state ── */
+    var trail      = [];
+    var running    = false;
+    var raf        = 0;
+    var quiet      = 0;
+    var lastDrop   = 0;
     var lastX = -1, lastY = -1;
-    var floatPx = readToken("--card-float", 2);
-    var lilies = new Map();
-    var dpr = 1;
-    var stuttering = false;
-    var stutterEnd = 0;
-    var frameCount = 0;
+    var floatPx    = readToken("--card-float", 2);
+    var lilies     = new Map();
+    var dpr        = 1;
+    var stuttering  = false;
+    var stutterEnd  = 0;
+    var frameCount  = 0;
+    var filterOn    = false;
+    var htmlEl      = document.documentElement;
 
     function resize() {
       dpr = devicePixelRatio || 1;
-      canvas.width = Math.ceil(innerWidth * dpr);
+      canvas.width  = Math.ceil(innerWidth  * dpr);
       canvas.height = Math.ceil(innerHeight * dpr);
     }
 
-    function start() {
-      if (running) return;
-      running = true;
-      quiet = 0;
-      raf = requestAnimationFrame(loop);
-    }
-    function stop() {
-      running = false;
-      cancelAnimationFrame(raf);
+    function start() { if (running) return; running = true; quiet = 0; raf = requestAnimationFrame(loop); }
+    function stop()  { running = false; cancelAnimationFrame(raf); }
+
+    /* ── SVG filter control ── */
+    function setFilter(intensity) {
+      if (intensity > 0.01) {
+        if (!filterOn) { htmlEl.style.filter = "url(#sv-glitch)"; filterOn = true; }
+
+        // Displacement scale
+        dispEl.setAttribute("scale", String(intensity * DISP_SCALE));
+
+        // Step the turbulence seed every few frames for a jittery, stepped look
+        if (frameCount % SEED_STEP === 0)
+          turbEl.setAttribute("seed", String((frameCount / SEED_STEP | 0) & 255));
+
+        // Chromatic aberration: red goes right-up, blue goes left-down
+        var cx = intensity * CHROMA_X;
+        var cy = intensity * CHROMA_Y;
+        rOffEl.setAttribute("dx", String( cx));  rOffEl.setAttribute("dy", String(-cy));
+        bOffEl.setAttribute("dx", String(-cx));  bOffEl.setAttribute("dy", String( cy));
+      } else if (filterOn) {
+        htmlEl.style.filter = "";
+        filterOn = false;
+      }
     }
 
+    /* ── render loop ── */
     function loop() {
       if (!running) return;
       var now = performance.now();
       frameCount++;
 
-      // Stutter freeze
-      if (stuttering && now < stutterEnd) {
-        raf = requestAnimationFrame(loop);
-        return;
-      }
+      // Frame stutter — comic-book framerate
+      if (stuttering && now < stutterEnd) { raf = requestAnimationFrame(loop); return; }
       stuttering = false;
-
       if (trail.length > 0 && Math.random() < STUTTER_CHANCE) {
         stutterEnd = now + 30 + Math.random() * STUTTER_LEN;
         stuttering = true;
@@ -122,13 +212,29 @@ export function pixelEngine() {
         return;
       }
 
+      // Expire old trail points
       while (trail.length > 0 && now - trail[0].t > FADE) trail.shift();
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, innerWidth, innerHeight);
 
       var alive = trail.length > 0;
-      if (alive) drawGlitch(now);
+
+      // Compute peak intensity across trail
+      var peak = 0;
+      if (alive) {
+        for (var i = 0; i < trail.length; i++) {
+          var age = now - trail[i].t;
+          if (age > FADE) continue;
+          var f = 1 - age / FADE; f *= f;
+          var p = trail.length > 1 ? i / (trail.length - 1) : 1;
+          var v = f * (0.2 + 0.8 * p);
+          if (v > peak) peak = v;
+        }
+      }
+
+      setFilter(peak);
+      if (alive) drawTriangles(now);
       moveLilies();
 
       quiet = (alive || lilies.size > 0) ? 0 : quiet + 1;
@@ -136,135 +242,88 @@ export function pixelEngine() {
       raf = requestAnimationFrame(loop);
     }
 
-    // ── glitch rendering ──
-    function drawGlitch(now) {
+    /* ── triangular fragment shards ── */
+    function drawTriangles(now) {
       var len = trail.length;
-      var zones = [];
 
       for (var i = 0; i < len; i++) {
-        var p = trail[i];
-        var age = now - p.t;
+        var pt = trail[i];
+        var age = now - pt.t;
         if (age > FADE) continue;
 
-        var progress = len > 1 ? i / (len - 1) : 1;
-        var radius = TAIL_R + (HEAD_R - TAIL_R) * progress;
         var ageFade = 1 - age / FADE;
-        ageFade = ageFade * ageFade;
-        radius *= (0.3 + 0.7 * ageFade);
-        var intensity = ageFade * (0.2 + 0.8 * progress);
-        zones.push({ x: p.x, y: p.y, r: radius, i: intensity, s: Math.floor(p.t * 0.1) + i });
-      }
+        ageFade *= ageFade;                                       // ease out
+        var prog   = len > 1 ? i / (len - 1) : 1;
+        var radius = TAIL_R + (HEAD_R - TAIL_R) * prog;
+        radius    *= 0.3 + 0.7 * ageFade;
+        var inten  = ageFade * (0.2 + 0.8 * prog);
 
-      // ── Layer 1: Displaced colour bands ──
-      for (var z = 0; z < zones.length; z++) {
-        var zone = zones[z];
-        var top = Math.floor(zone.y - zone.r);
-        var bot = Math.ceil(zone.y + zone.r);
-        var seed = zone.s;
-        var y = top;
+        if (inten < 0.08) continue;
 
-        while (y < bot) {
-          // Variable band height for organic look
-          var bSeed = seed + y * 7919;
-          var h0 = hash(bSeed);
-          var bandH = Math.round(BAND_H_MIN + h0 * (BAND_H_MAX - BAND_H_MIN));
+        var seed = Math.floor(pt.t * 0.1) + i;
+        var num  = Math.floor(2 + inten * TRI_PER_ZONE);
 
-          var midY = y + bandH * 0.5;
-          var distNorm = Math.abs(midY - zone.y) / zone.r;
-          if (distNorm > 1) { y += bandH; continue; }
+        for (var t = 0; t < num; t++) {
+          if (hash(seed + t * 7 + frameCount * 3) < 0.22) continue;    // random gaps
 
-          var falloff = 1 - distNorm * distNorm;
-          var bIntensity = zone.i * falloff;
+          // Triangle centre
+          var cx = pt.x + (hash(seed + t * 11) * 2 - 1) * radius * TRI_REACH;
+          var cy = pt.y + (hash(seed + t * 13) * 2 - 1) * radius * TRI_REACH;
 
-          // Skip some bands randomly for broken-signal gaps
-          var skip = hash(bSeed + 3);
-          if (skip < 0.25 || bIntensity < 0.03) { y += bandH; continue; }
+          // Distance fade
+          var dx = cx - pt.x, dy = cy - pt.y;
+          var dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist > radius * TRI_REACH) continue;
+          var dFade = 1 - dist / (radius * TRI_REACH);
 
-          var displace = (hash(bSeed + 1) * 2 - 1) * DISPLACE_MAX * bIntensity;
-          var colourIdx = Math.floor(hash(bSeed + 2) * NEONS.length);
-          var bandW = zone.r * 2 * (1 - distNorm * 0.2);
-          var bx = zone.x - bandW * 0.5;
+          // Size
+          var sz = TRI_MIN + hash(seed + t * 17) * (TRI_MAX - TRI_MIN) * inten;
 
-          // Main displaced band
-          var alpha = bIntensity * 0.7;
-          ctx.fillStyle = neonAt(colourIdx, alpha);
-          ctx.fillRect(bx + displace, y, bandW, bandH);
+          // Three vertices at irregular angles
+          var a0 = hash(seed + t * 19) * 6.283;
+          var s1 = 1.6 + hash(seed + t * 20) * 1.0;
+          var s2 = 1.6 + hash(seed + t * 21) * 1.0;
+          var r1 = sz * (0.5 + hash(seed + t * 22) * 0.7);
+          var r2 = sz * (0.4 + hash(seed + t * 23) * 0.8);
 
-          // Ghost echo: same band offset further, dimmer
-          if (hash(bSeed + 4) > 0.5) {
-            var echo = displace * (1.4 + hash(bSeed + 5) * 0.8);
-            ctx.fillStyle = neonAt(colourIdx + 2, alpha * 0.35);
-            ctx.fillRect(bx + echo, y, bandW * 0.5, bandH);
+          var x1 = cx + Math.cos(a0)           * sz;
+          var y1 = cy + Math.sin(a0)           * sz;
+          var x2 = cx + Math.cos(a0 + s1)      * r1;
+          var y2 = cy + Math.sin(a0 + s1)      * r1;
+          var x3 = cx + Math.cos(a0 + s1 + s2) * r2;
+          var y3 = cy + Math.sin(a0 + s1 + s2) * r2;
+
+          // Colour
+          var ci  = Math.floor(hash(seed + t * 29) * PAL.length);
+          var col = PAL[ci];
+          var alp = inten * dFade * 0.55 * (0.3 + hash(seed + t * 31) * 0.7);
+
+          ctx.fillStyle = "rgba(" + col[0] + "," + col[1] + "," + col[2] + "," + alp.toFixed(3) + ")";
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.lineTo(x3, y3);
+          ctx.closePath();
+          ctx.fill();
+
+          // Some triangles get a bright edge for a shard-glass look
+          if (hash(seed + t * 33) > 0.6 && inten > 0.3) {
+            ctx.strokeStyle = "rgba(" + col[0] + "," + col[1] + "," + col[2] + ","
+              + (alp * 1.4).toFixed(3) + ")";
+            ctx.lineWidth = 1;
+            ctx.stroke();
           }
-
-          y += bandH;
-        }
-      }
-
-      // ── Layer 2: Chromatic aberration halo ──
-      for (var z2 = 0; z2 < zones.length; z2++) {
-        var zn = zones[z2];
-        var chromaOff = CHROMA_SPREAD * zn.i;
-        var chromaAlpha = zn.i * 0.4;
-
-        // Red channel shift (left-up)
-        ctx.fillStyle = "rgba(255,0,60," + chromaAlpha.toFixed(3) + ")";
-        ctx.beginPath();
-        ctx.ellipse(zn.x - chromaOff * 0.7, zn.y - chromaOff * 0.3, zn.r * 1.1, zn.r * 0.9, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Blue/cyan channel shift (right-down)
-        ctx.fillStyle = "rgba(0,100,255," + chromaAlpha.toFixed(3) + ")";
-        ctx.beginPath();
-        ctx.ellipse(zn.x + chromaOff * 0.7, zn.y + chromaOff * 0.3, zn.r * 1.1, zn.r * 0.9, 0, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // ── Layer 3: Scanline static (flickers every few frames) ──
-      if (frameCount % 2 === 0) {
-        for (var z3 = 0; z3 < zones.length; z3++) {
-          var zs = zones[z3];
-          var scanTop = Math.floor(zs.y - zs.r);
-          var scanBot = Math.ceil(zs.y + zs.r);
-          for (var sy = scanTop; sy < scanBot; sy += 2) {
-            var sd = Math.abs(sy - zs.y) / zs.r;
-            if (sd > 1) continue;
-            var scanAlpha = zs.i * (1 - sd) * 0.08;
-            if (Math.random() > 0.6) {
-              ctx.fillStyle = "rgba(255,255,255," + scanAlpha.toFixed(3) + ")";
-              ctx.fillRect(zs.x - zs.r, sy, zs.r * 2, 1);
-            }
-          }
-        }
-      }
-
-      // ── Occasional burst rectangles (the jagged fragment look) ──
-      for (var z4 = 0; z4 < zones.length; z4++) {
-        var zb = zones[z4];
-        if (zb.i < 0.4) continue;
-        var burstCount = Math.floor(zb.i * 3);
-        for (var b = 0; b < burstCount; b++) {
-          var bh = hash(zb.s * 100 + b + frameCount * 13);
-          if (bh < 0.55) continue;
-          var bw2 = hash(zb.s * 100 + b + 1);
-          var rectW = 10 + bw2 * 50;
-          var rectH = 3 + hash(zb.s * 100 + b + 2) * 12;
-          var rx = zb.x + (hash(zb.s * 100 + b + 3) * 2 - 1) * zb.r * 1.3;
-          var ry = zb.y + (hash(zb.s * 100 + b + 4) * 2 - 1) * zb.r * 0.8;
-          var ci = Math.floor(hash(zb.s * 100 + b + 5) * NEONS.length);
-          ctx.fillStyle = neonAt(ci, zb.i * 0.6);
-          ctx.fillRect(rx, ry, rectW, rectH);
         }
       }
     }
 
-    // ── lily pad drift ──
+    /* ── lily pad drift ── */
     function moveLilies() {
       var max = floatPx, maxR = Math.min(0.6, max * 0.25);
       lilies.forEach(function (s, el) {
         s.vx = (s.vx - s.x * 0.035) * 0.9;
         s.vy = (s.vy - s.y * 0.035) * 0.9;
-        s.vr = (s.vr - s.r * 0.03) * 0.9;
+        s.vr = (s.vr - s.r * 0.03)  * 0.9;
         s.x = Math.max(-max, Math.min(max, s.x + s.vx));
         s.y = Math.max(-max, Math.min(max, s.y + s.vy));
         s.r = Math.max(-maxR, Math.min(maxR, s.r + s.vr));
@@ -274,12 +333,12 @@ export function pixelEngine() {
           lilies.delete(el);
         } else {
           el.style.translate = s.x.toFixed(2) + "px " + s.y.toFixed(2) + "px";
-          el.style.rotate = s.r.toFixed(3) + "deg";
+          el.style.rotate    = s.r.toFixed(3) + "deg";
         }
       });
     }
 
-    // ── input ──
+    /* ── input ── */
     function addTrailPoint(x, y) {
       var now = performance.now();
       if (now - lastDrop < DROP_MIN) return;
@@ -294,13 +353,12 @@ export function pixelEngine() {
       var target = e.target instanceof Element ? e.target : null;
       var dx = lastX < 0 ? 0 : e.clientX - lastX;
       var dy = lastY < 0 ? 0 : e.clientY - lastY;
-      lastX = e.clientX;
-      lastY = e.clientY;
+      lastX = e.clientX; lastY = e.clientY;
       var speed = Math.sqrt(dx * dx + dy * dy);
 
       var lily = target && target.closest(LILY);
       if (lily && floatPx > 0 && speed > 0) {
-        var s = lilies.get(lily) || { x: 0, y: 0, r: 0, vx: 0, vy: 0, vr: 0 };
+        var s  = lilies.get(lily) || { x: 0, y: 0, r: 0, vx: 0, vy: 0, vr: 0 };
         var bb = lily.getBoundingClientRect();
         var side = (e.clientY - (bb.top + bb.height / 2)) / (bb.height / 2 || 1);
         s.vx += Math.max(-0.35, Math.min(0.35, dx * 0.012));
@@ -319,34 +377,24 @@ export function pixelEngine() {
       if (target && target.closest(NO_SPAWN)) return;
       addTrailPoint(x, y);
     }
-    function onTouchStart(e) {
-      var p = e.touches[0];
-      if (!p) return;
-      tx = p.clientX; ty = p.clientY;
-      touchAt(tx, ty, e.target instanceof Element ? e.target : null);
-    }
-    function onTouchMove(e) {
-      var p = e.touches[0];
-      if (!p) return;
-      tx = p.clientX; ty = p.clientY;
-      touchAt(tx, ty, e.target instanceof Element ? e.target : null);
-    }
+    function onTouchStart(e) { var p = e.touches[0]; if (p) { tx = p.clientX; ty = p.clientY; touchAt(tx, ty, e.target instanceof Element ? e.target : null); } }
+    function onTouchMove(e)  { var p = e.touches[0]; if (p) { tx = p.clientX; ty = p.clientY; touchAt(tx, ty, e.target instanceof Element ? e.target : null); } }
 
     resize();
     addEventListener("resize", resize);
 
     if (TOUCH) {
       addEventListener("touchstart", onTouchStart, { passive: true });
-      addEventListener("touchmove", onTouchMove, { passive: true });
+      addEventListener("touchmove",  onTouchMove,  { passive: true });
     } else {
       addEventListener("pointermove", onMove, { passive: true });
     }
 
     document.addEventListener("visibilitychange", function () {
-      if (document.hidden) { stop(); trail.length = 0; }
+      if (document.hidden) { stop(); trail.length = 0; setFilter(0); }
       else { lastX = -1; lastY = -1; }
     });
-    addEventListener("focus", function () { lastX = -1; lastY = -1; });
+    addEventListener("focus",    function () { lastX = -1; lastY = -1; });
     addEventListener("pageshow", function () { lastX = -1; lastY = -1; });
     performance.mark("glitch-ready");
   }
