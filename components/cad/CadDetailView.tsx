@@ -65,13 +65,9 @@ export default function CadDetailView({ model }: { model: CadModel }) {
     return () => window.removeEventListener("keydown", handler);
   }, [goPrev, goNext]);
 
-  /* ── Preload all views ── */
-  useEffect(() => {
-    views.forEach((v) => {
-      const img = new window.Image();
-      img.src = v.src;
-    });
-  }, [views]);
+  /* Preloading is handled by rendering hidden <Image> elements below,
+     so the browser fetches the same optimised /_next/image URLs the
+     gallery displays. */
 
   /* ── Clear slide class after animation ── */
   useEffect(() => {
@@ -122,6 +118,7 @@ export default function CadDetailView({ model }: { model: CadModel }) {
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
         >
+          {/* Visible slide — keyed to trigger mount animation */}
           <div className={`${styles.imgSlide} ${slideClass}`} key={viewIdx}>
             <Image
               src={current.src}
@@ -132,6 +129,24 @@ export default function CadDetailView({ model }: { model: CadModel }) {
               className={styles.img}
               priority
             />
+          </div>
+
+          {/* Eagerly load every other view through the same Next.js
+              optimised pipeline so they're cached before the user swipes */}
+          <div aria-hidden="true" className={styles.preload}>
+            {views.map((v, i) =>
+              i !== viewIdx ? (
+                <Image
+                  key={v.src}
+                  src={v.src}
+                  alt=""
+                  width={900}
+                  height={900}
+                  sizes="(max-width: 620px) 100vw, 60vw"
+                  loading="eager"
+                />
+              ) : null,
+            )}
           </div>
         </div>
 

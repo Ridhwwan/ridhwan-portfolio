@@ -70,6 +70,17 @@
   object-fit: contain;
 }
 
+/* Hidden container that forces Next.js <Image> to fetch all views
+   through the optimised /_next/image pipeline so they're pre-cached. */
+.preload {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  pointer-events: none;
+}
+
 /* ── Slide animations ── */
 @keyframes slideInFromRight {
   from { transform: translateX(40px); opacity: 0; }
