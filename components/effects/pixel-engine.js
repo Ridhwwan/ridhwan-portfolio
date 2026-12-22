@@ -45,6 +45,9 @@ export function pixelEngine() {
   var TURB_FREQ     = "0.007 0.01";
   var SEED_STEP     = 4;           // change turbulence seed every N frames
 
+  /* Backdrop-filter zone radius (localised distortion) */
+  var ZONE_R        = HEAD_R * 2;    // diameter of the glitch disc
+
   /* Triangular fragment overlay */
   var TRI_MIN       = 6;
   var TRI_MAX       = 38;
@@ -90,7 +93,7 @@ export function pixelEngine() {
     }
 
     var flt = fe("filter", {
-      id: "sv-glitch", x: "-5%", y: "-5%", width: "110%", height: "110%",
+      id: "sv-glitch", x: "-25%", y: "-25%", width: "150%", height: "150%",
       "color-interpolation-filters": "sRGB"
     });
 
@@ -140,6 +143,20 @@ export function pixelEngine() {
     svg.appendChild(defs);
     document.body.appendChild(svg);
 
+    /* ── Glitch zone — backdrop-filter disc that tracks the cursor ── */
+    var glitchZone = document.createElement("div");
+    glitchZone.setAttribute("aria-hidden", "true");
+    var zoneDia = ZONE_R * 2;
+    glitchZone.style.cssText =
+      "position:fixed;pointer-events:none;z-index:89;" +
+      "width:" + zoneDia + "px;height:" + zoneDia + "px;" +
+      "border-radius:50%;transform:translate(-50%,-50%);" +
+      "backdrop-filter:url(#sv-glitch);-webkit-backdrop-filter:url(#sv-glitch);" +
+      "-webkit-mask-image:radial-gradient(circle,black 40%,transparent 100%);" +
+      "mask-image:radial-gradient(circle,black 40%,transparent 100%);" +
+      "opacity:0;display:none;will-change:transform,opacity";
+    document.body.appendChild(glitchZone);
+
     /* ── Canvas for triangular fragment shards ──────────── */
     var canvas = document.createElement("canvas");
     canvas.setAttribute("aria-hidden", "true");
@@ -162,7 +179,6 @@ export function pixelEngine() {
     var stutterEnd  = 0;
     var frameCount  = 0;
     var filterOn    = false;
-    var htmlEl      = document.documentElement;
 
     function resize() {
       dpr = devicePixelRatio || 1;
@@ -173,25 +189,28 @@ export function pixelEngine() {
     function start() { if (running) return; running = true; quiet = 0; raf = requestAnimationFrame(loop); }
     function stop()  { running = false; cancelAnimationFrame(raf); }
 
-    /* ── SVG filter control ── */
-    function setFilter(intensity) {
+    /* ── SVG filter control (localised via backdrop-filter disc) ── */
+    function setFilter(intensity, zx, zy) {
       if (intensity > 0.01) {
-        if (!filterOn) { htmlEl.style.filter = "url(#sv-glitch)"; filterOn = true; }
-
-        // Displacement scale
+        // Update SVG filter attributes
         dispEl.setAttribute("scale", String(intensity * DISP_SCALE));
 
-        // Step the turbulence seed every few frames for a jittery, stepped look
         if (frameCount % SEED_STEP === 0)
           turbEl.setAttribute("seed", String((frameCount / SEED_STEP | 0) & 255));
 
-        // Chromatic aberration: red goes right-up, blue goes left-down
         var cx = intensity * CHROMA_X;
         var cy = intensity * CHROMA_Y;
         rOffEl.setAttribute("dx", String( cx));  rOffEl.setAttribute("dy", String(-cy));
         bOffEl.setAttribute("dx", String(-cx));  bOffEl.setAttribute("dy", String( cy));
+
+        // Position and reveal the backdrop-filter zone
+        if (!filterOn) { glitchZone.style.display = "block"; filterOn = true; }
+        glitchZone.style.left = zx + "px";
+        glitchZone.style.top  = zy + "px";
+        glitchZone.style.opacity = String(Math.min(1, intensity * 1.5));
       } else if (filterOn) {
-        htmlEl.style.filter = "";
+        glitchZone.style.display = "none";
+        glitchZone.style.opacity = "0";
         filterOn = false;
       }
     }
@@ -233,7 +252,13 @@ export function pixelEngine() {
         }
       }
 
-      setFilter(peak);
+      // Pass the cursor head position to localise the filter disc
+      var headX = 0, headY = 0;
+      if (alive && trail.length > 0) {
+        headX = trail[trail.length - 1].x;
+        headY = trail[trail.length - 1].y;
+      }
+      setFilter(peak, headX, headY);
       if (alive) drawTriangles(now);
       moveLilies();
 
@@ -391,7 +416,7 @@ export function pixelEngine() {
     }
 
     document.addEventListener("visibilitychange", function () {
-      if (document.hidden) { stop(); trail.length = 0; setFilter(0); }
+      if (document.hidden) { stop(); trail.length = 0; setFilter(0, 0, 0); }
       else { lastX = -1; lastY = -1; }
     });
     addEventListener("focus",    function () { lastX = -1; lastY = -1; });
