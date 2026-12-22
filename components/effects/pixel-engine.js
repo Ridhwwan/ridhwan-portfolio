@@ -1,23 +1,24 @@
 /*
- * Pixel trail: a comet-shaped pixelation effect that follows the cursor.
- * Replaces the water ripple engine. Inlined into every page by
+ * Spider-Verse glitch: a chromatic-aberration + slice-displacement
+ * effect that follows the cursor, inspired by the dimension-hopping
+ * glitch from Spider-Man: Into the Spider-Verse.
+ *
+ * Replaces the pixel trail engine. Inlined into every page by
  * components/effects/WaterRipple.tsx (compiled source written into a
  * <script>), so it starts the moment the page arrives instead of waiting
  * for React. Must stay self-contained: no imports, only browser globals.
  *
- * Moving the mouse leaves a trail of grid-aligned pixel blocks that
- * partially obscure the page, creating a chunky pixelation effect.
- * The trail follows the cursor like a comet: wider and denser at the
- * head, narrowing and fading toward the tail. After ~500ms the pixels
- * dissolve back to normal.
+ * Moving the mouse triggers a glitch zone around the cursor: horizontal
+ * slices of the page shift left/right, and the red/blue colour channels
+ * separate (chromatic aberration). The effect stutters like a bad signal,
+ * occasionally freezing a frame for a beat.
  *
- * - Buttons and form fields never trigger pixels.
+ * - Buttons and form fields never trigger the glitch.
  * - Elements marked data-lily (project cards) are lily pads: cursor
  *   passing nearby makes them drift by --card-float.
- * - Phones and tablets: a tap or swipe leaves pixel trails where the
+ * - Phones and tablets: a tap or swipe triggers glitch where the
  *   finger goes. The engine waits until the page has fully loaded.
- * - Nothing runs for reduced motion; the loop sleeps whenever the
- *   trail is empty.
+ * - Nothing runs for reduced motion; the loop sleeps whenever idle.
  */
 export function pixelEngine() {
   if (window.__water) return;
@@ -25,11 +26,14 @@ export function pixelEngine() {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var TOUCH = !matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  var CELL = TOUCH ? 12 : 10;         // pixel block size in CSS px
-  var FADE = 520;                       // ms before pixels disappear
-  var DROP_MIN = TOUCH ? 28 : 18;      // ms between trail point drops
-  var HEAD_R = 32;                      // radius of pixel cluster at cursor
-  var TAIL_R = 8;                       // radius at oldest trail point
+  var FADE = 600;                        // ms before glitch dissolves
+  var DROP_MIN = TOUCH ? 28 : 18;        // ms between trail point drops
+  var HEAD_R = 48;                        // radius of glitch zone at cursor (50% larger than old 32)
+  var TAIL_R = 12;                        // radius at oldest trail point
+  var SLICE_H = TOUCH ? 4 : 3;           // height of displacement slices in px
+  var CHROMA_MAX = 8;                     // max chromatic aberration offset in px
+  var DISPLACE_MAX = 12;                  // max horizontal slice displacement in px
+  var STUTTER_CHANCE = 0.08;              // probability per frame of a stutter freeze
   var NO_SPAWN = 'button,.btn,input,textarea,select,label,summary,[contenteditable="true"],[contenteditable=""],[role="button"],[data-no-ripple],dialog';
   var LILY = "[data-lily]";
 
@@ -38,13 +42,62 @@ export function pixelEngine() {
     return isFinite(v) ? v : fallback;
   }
 
+  // Simple seeded hash for deterministic per-slice behaviour
+  function hash(n) {
+    n = ((n >> 16) ^ n) * 0x45d9f3b;
+    n = ((n >> 16) ^ n) * 0x45d9f3b;
+    n = (n >> 16) ^ n;
+    return (n & 0x7fffffff) / 0x7fffffff;
+  }
+
   function init() {
-    // ── DOM: canvas overlay ──
+    // ── DOM: SVG filter for chromatic aberration ──
+    var svgNS = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("width", "0");
+    svg.setAttribute("height", "0");
+    svg.style.cssText = "position:absolute;pointer-events:none";
+    var defs = document.createElementNS(svgNS, "defs");
+    var filter = document.createElementNS(svgNS, "filter");
+    filter.setAttribute("id", "glitch-chroma");
+    filter.setAttribute("x", "-10%");
+    filter.setAttribute("y", "-10%");
+    filter.setAttribute("width", "120%");
+    filter.setAttribute("height", "120%");
+
+    // Red channel offset
+    var feR = document.createElementNS(svgNS, "feOffset");
+    feR.setAttribute("in", "SourceGraphic");
+    feR.setAttribute("dx", "0");
+    feR.setAttribute("dy", "0");
+    feR.setAttribute("result", "offR");
+
+    // Blue channel offset
+    var feB = document.createElementNS(svgNS, "feOffset");
+    feB.setAttribute("in", "SourceGraphic");
+    feB.setAttribute("dx", "0");
+    feB.setAttribute("dy", "0");
+    feB.setAttribute("result", "offB");
+
+    filter.appendChild(feR);
+    filter.appendChild(feB);
+    defs.appendChild(filter);
+    svg.appendChild(defs);
+    document.body.appendChild(svg);
+
+    // ── DOM: canvas overlay for slice displacement lines ──
     var canvas = document.createElement("canvas");
     canvas.setAttribute("aria-hidden", "true");
-    canvas.style.cssText = "position:fixed;inset:0;width:100vw;height:100vh;z-index:90;pointer-events:none";
+    canvas.style.cssText = "position:fixed;inset:0;width:100vw;height:100vh;z-index:90;pointer-events:none;mix-blend-mode:screen";
     document.body.appendChild(canvas);
     var ctx = canvas.getContext("2d");
+
+    // Second canvas for the colour split overlay
+    var chromaCanvas = document.createElement("canvas");
+    chromaCanvas.setAttribute("aria-hidden", "true");
+    chromaCanvas.style.cssText = "position:fixed;inset:0;width:100vw;height:100vh;z-index:89;pointer-events:none;mix-blend-mode:screen";
+    document.body.appendChild(chromaCanvas);
+    var chromaCtx = chromaCanvas.getContext("2d");
 
     // ── state ──
     var trail = [];        // { x, y, t }  — newest last
@@ -56,32 +109,15 @@ export function pixelEngine() {
     var floatPx = readToken("--card-float", 2);
     var lilies = new Map();
     var dpr = 1;
-
-    // ── colours ──
-    // We read the page's CSS tokens and build a small palette.
-    // Blocks are drawn semi-transparent in these colours, creating a
-    // mosaic overlay that visually disrupts the page content into a
-    // pixel grid.
-    var palette = [];
-    function samplePalette() {
-      var s = getComputedStyle(document.documentElement);
-      var bg = s.getPropertyValue("--bg").trim() || "#ffffff";
-      var ink = s.getPropertyValue("--ink").trim() || "#1a1a1a";
-      var soft = s.getPropertyValue("--ink-soft").trim() || "#888888";
-      palette = [bg, bg, bg, ink, soft]; // bias toward bg for subtlety
-    }
+    var stutterFrame = null;   // when set, we freeze rendering
+    var stutterEnd = 0;
 
     function resize() {
       dpr = devicePixelRatio || 1;
       canvas.width = Math.ceil(innerWidth * dpr);
       canvas.height = Math.ceil(innerHeight * dpr);
-      samplePalette();
-    }
-
-    // ── deterministic per-cell colour ──
-    function cellColour(cx, cy) {
-      var h = ((cx * 2654435761) ^ (cy * 2246822519)) >>> 0;
-      return palette[h % palette.length];
+      chromaCanvas.width = canvas.width;
+      chromaCanvas.height = canvas.height;
     }
 
     // ── loop ──
@@ -101,17 +137,33 @@ export function pixelEngine() {
 
       var now = performance.now();
 
+      // Stutter: occasionally freeze for 50-120ms
+      if (stutterFrame && now < stutterEnd) {
+        raf = requestAnimationFrame(loop);
+        return;
+      }
+      stutterFrame = null;
+
+      if (trail.length > 0 && Math.random() < STUTTER_CHANCE) {
+        stutterEnd = now + 50 + Math.random() * 70;
+        stutterFrame = true;
+        raf = requestAnimationFrame(loop);
+        return;
+      }
+
       // Prune expired trail points
       while (trail.length > 0 && now - trail[0].t > FADE) trail.shift();
 
-      // Clear and redraw
+      // Clear
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, innerWidth, innerHeight);
+      chromaCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      chromaCtx.clearRect(0, 0, innerWidth, innerHeight);
 
       var alive = trail.length > 0;
 
       if (alive) {
-        drawTrail(now);
+        drawGlitch(now);
       }
 
       moveLilies();
@@ -121,72 +173,96 @@ export function pixelEngine() {
       raf = requestAnimationFrame(loop);
     }
 
-    // ── drawing ──
-    // For each trail point, draw grid-aligned blocks in a circle.
-    // The natural overlap of many circles along the cursor path
-    // creates the comet shape: denser and more opaque at the head,
-    // thinning toward the tail.
-    function drawTrail(now) {
-      // Collect all active cells with max alpha per cell.
-      // Using an object keyed by "cx,cy" for dedup.
-      var cells = {};
+    // ── glitch drawing ──
+    function drawGlitch(now) {
       var len = trail.length;
 
+      // Collect affected zones
+      var zones = [];
       for (var i = 0; i < len; i++) {
         var p = trail[i];
         var age = now - p.t;
         if (age > FADE) continue;
 
-        // Position in trail: 0 = oldest/tail, 1 = newest/head
         var progress = len > 1 ? i / (len - 1) : 1;
-        // Radius: larger at head, smaller at tail
         var radius = TAIL_R + (HEAD_R - TAIL_R) * progress;
-        // Fade with age (ease-out curve for smooth dissolve)
+
+        // Fade with age (ease-out)
         var ageFade = 1 - age / FADE;
         ageFade = ageFade * ageFade;
-        // Shrink radius as it fades
         radius *= (0.3 + 0.7 * ageFade);
 
-        // Alpha: brighter at head, dimmer at tail
-        var alpha = ageFade * (0.12 + 0.28 * progress);
+        var intensity = ageFade * (0.15 + 0.85 * progress);
 
-        var cellR = Math.ceil(radius / CELL);
-        var pcx = Math.floor(p.x / CELL);
-        var pcy = Math.floor(p.y / CELL);
+        zones.push({ x: p.x, y: p.y, r: radius, intensity: intensity, seed: Math.floor(p.t) });
+      }
 
-        for (var dy = -cellR; dy <= cellR; dy++) {
-          for (var dx = -cellR; dx <= cellR; dx++) {
-            var cx = pcx + dx;
-            var cy = pcy + dy;
-            var bx = cx * CELL + CELL * 0.5;
-            var by = cy * CELL + CELL * 0.5;
-            var dist = Math.sqrt((bx - p.x) * (bx - p.x) + (by - p.y) * (by - p.y));
-            if (dist > radius) continue;
+      // For each zone, draw horizontal glitch slices
+      for (var z = 0; z < zones.length; z++) {
+        var zone = zones[z];
+        var top = Math.floor(zone.y - zone.r);
+        var bot = Math.ceil(zone.y + zone.r);
+        var seed = zone.seed;
 
-            // Soft falloff from centre
-            var edgeFade = 1 - (dist / radius) * (dist / radius);
-            var cellAlpha = alpha * edgeFade;
-            if (cellAlpha < 0.015) continue;
+        for (var y = top; y < bot; y += SLICE_H) {
+          var dy = Math.abs(y + SLICE_H * 0.5 - zone.y);
+          var distNorm = dy / zone.r;
+          if (distNorm > 1) continue;
 
-            var key = cx + "," + cy;
-            if (!cells[key] || cellAlpha > cells[key].a) {
-              cells[key] = { cx: cx, cy: cy, a: cellAlpha };
-            }
+          // Soft falloff from centre
+          var falloff = 1 - distNorm * distNorm;
+          var sliceIntensity = zone.intensity * falloff;
+          if (sliceIntensity < 0.02) continue;
+
+          // Deterministic per-slice displacement
+          var sliceSeed = seed + y * 7919;
+          var h = hash(sliceSeed);
+          var displace = (h * 2 - 1) * DISPLACE_MAX * sliceIntensity;
+
+          // Only some slices displace (creates the broken/slice look)
+          var sliceActive = hash(sliceSeed + 1) > 0.4;
+          if (!sliceActive) continue;
+
+          // Chromatic aberration: red shifts one way, blue the other
+          var chromaOffset = CHROMA_MAX * sliceIntensity;
+          var sliceW = zone.r * 2 * (1 - distNorm * 0.3);
+          var sliceX = zone.x - sliceW * 0.5;
+
+          // Red channel slice
+          chromaCtx.globalAlpha = sliceIntensity * 0.35;
+          chromaCtx.fillStyle = "#ff0040";
+          chromaCtx.fillRect(
+            sliceX + displace - chromaOffset,
+            y,
+            sliceW,
+            SLICE_H
+          );
+
+          // Blue/cyan channel slice (opposite direction)
+          chromaCtx.fillStyle = "#00a0ff";
+          chromaCtx.fillRect(
+            sliceX + displace + chromaOffset,
+            y,
+            sliceW,
+            SLICE_H
+          );
+
+          // White displacement lines (the actual slice-shift look)
+          if (hash(sliceSeed + 2) > 0.6) {
+            ctx.globalAlpha = sliceIntensity * 0.12;
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(
+              sliceX + displace * 1.5,
+              y,
+              sliceW * 0.6,
+              SLICE_H * 0.5
+            );
           }
         }
       }
 
-      // Draw all active cells
-      var gap = 1; // 1px gap between blocks for pixel grid effect
-      var blockSize = CELL - gap;
-      var keys = Object.keys(cells);
-      for (var k = 0; k < keys.length; k++) {
-        var c = cells[keys[k]];
-        ctx.globalAlpha = c.a;
-        ctx.fillStyle = cellColour(c.cx, c.cy);
-        ctx.fillRect(c.cx * CELL, c.cy * CELL, blockSize, blockSize);
-      }
       ctx.globalAlpha = 1;
+      chromaCtx.globalAlpha = 1;
     }
 
     // ── lily pad drift (ported from water engine) ──
@@ -216,7 +292,6 @@ export function pixelEngine() {
       if (now - lastDrop < DROP_MIN) return;
       lastDrop = now;
       trail.push({ x: x, y: y, t: now });
-      // Keep trail bounded
       if (trail.length > 40) trail.shift();
       start();
     }
@@ -244,7 +319,7 @@ export function pixelEngine() {
         start();
       }
 
-      // Don't spawn pixels over interactive elements or when barely moving
+      // Don't spawn glitch over interactive elements or when barely moving
       if (speed < 2 || (target && target.closest(NO_SPAWN))) return;
       addTrailPoint(e.clientX, e.clientY);
     }
@@ -289,13 +364,11 @@ export function pixelEngine() {
     });
     addEventListener("focus", function () { lastX = -1; lastY = -1; });
     addEventListener("pageshow", function () { lastX = -1; lastY = -1; });
-    performance.mark("pixel-ready");
+    performance.mark("glitch-ready");
   }
 
   function boot() {
     if (!TOUCH) return init();
-    // Phones: the page comes first. Start only once everything has loaded
-    // and the browser has a quiet moment.
     var go = function () {
       if (window.requestIdleCallback) requestIdleCallback(init, { timeout: 2500 });
       else setTimeout(init, 300);
