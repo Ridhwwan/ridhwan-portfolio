@@ -20,6 +20,25 @@ export type CadModel = {
 /** Models listed newest-first (order given to Claude). */
 export const cadModels: CadModel[] = [
   {
+    id: "mounting-bracket",
+    name: "Mounting Bracket",
+    description: "A cylindrical boss bracket with twin mounting ears, through bore, and a slotted clamp feature, used in shaft supports, bearing housings, and mechanical fixture assemblies.",
+    thumbnail: "/cad/mounting-bracket/iso.png",
+    views: [
+      { src: "/cad/mounting-bracket/iso.png", alt: "Shaded bottom isometric" },
+      { src: "/cad/mounting-bracket/iso2.png", alt: "Shaded isometric" },
+      { src: "/cad/mounting-bracket/front.png", alt: "Shaded front view" },
+      { src: "/cad/mounting-bracket/back.png", alt: "Shaded back view with slot" },
+      { src: "/cad/mounting-bracket/side.png", alt: "Shaded side with bore visible" },
+      { src: "/cad/mounting-bracket/iso3.png", alt: "Shaded isometric alternate angle" },
+      { src: "/cad/mounting-bracket/wireframe.png", alt: "Wireframe isometric" },
+      { src: "/cad/mounting-bracket/wireframe-transparent.png", alt: "Wireframe transparent isometric" },
+      { src: "/cad/mounting-bracket/wireframe-flat.png", alt: "Wireframe flat projection" },
+    ],
+    link: "https://cad.onshape.com/documents/42baa17062a7278890b41349/w/2612e5859121750d0dd0036c/e/8f6ea4a103b6ca882bbc855f?renderMode=0&leftPanel=false&uiState=6b2e0f23f7f19c9a1cfbf067",
+    color: "#3d4451",
+  },
+  {
     id: "left-hand-bracket",
     name: "Left Hand Bracket",
     description: "A U shaped mounting bracket with a cylindrical boss, through hole, and slotted mounting tabs, used in linkage supports, sensor mounts, and actuator housings.",
