@@ -36,6 +36,8 @@ export function pixelEngine() {
   var STUTTER_CHANCE = 0.08;
   var STUTTER_LEN   = 70;
   var NO_SPAWN      = 'button,.btn,input,textarea,select,label,summary,[contenteditable="true"],[contenteditable=""],[role="button"],[data-no-ripple],dialog';
+  /* Elements where the entire glitch effect should be suppressed (hidden) */
+  var SUPPRESS      = '.nav,[class*="pad"],a[href^="/work/"]';
   var LILY          = "[data-lily]";
 
   /* Chromatic aberration (SVG filter) */
@@ -393,13 +395,22 @@ export function pixelEngine() {
         start();
       }
 
+      // Suppress entire glitch over cards/nav (clear trail + hide disc instantly)
+      if (target && target.closest(SUPPRESS)) {
+        if (trail.length > 0) { trail.length = 0; setFilter(0, 0, 0); }
+        return;
+      }
+
       if (speed < 2 || (target && target.closest(NO_SPAWN))) return;
       addTrailPoint(e.clientX, e.clientY);
     }
 
     var tx = -1, ty = -1;
     function touchAt(x, y, target) {
-      if (target && target.closest(NO_SPAWN)) return;
+      if (target && (target.closest(SUPPRESS) || target.closest(NO_SPAWN))) {
+        if (target.closest(SUPPRESS) && trail.length > 0) { trail.length = 0; setFilter(0, 0, 0); }
+        return;
+      }
       addTrailPoint(x, y);
     }
     function onTouchStart(e) { var p = e.touches[0]; if (p) { tx = p.clientX; ty = p.clientY; touchAt(tx, ty, e.target instanceof Element ? e.target : null); } }
