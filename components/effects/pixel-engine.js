@@ -37,7 +37,7 @@ export function pixelEngine() {
   var STUTTER_LEN   = 70;
   var NO_SPAWN      = 'button,.btn,input,textarea,select,label,summary,[contenteditable="true"],[contenteditable=""],[role="button"],[data-no-ripple],dialog';
   /* Elements where the entire glitch effect should be suppressed (hidden) */
-  var SUPPRESS      = '.nav,[class*="pad"],a[href^="/work/"]';
+  var SUPPRESS      = '.nav,[data-no-ripple]';
   var LILY          = "[data-lily]";
 
   /* Chromatic aberration (SVG filter) */
