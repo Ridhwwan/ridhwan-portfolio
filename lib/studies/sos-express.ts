@@ -23,7 +23,7 @@ export const sosExpress: Study = {
       { label: "Role", text: "Product designer and brand designer." },
     ],
     links: [
-      { label: "Live website", href: "https://sosexpressltd.com/" },
+      { label: "Live website", href: "https://shipsosexpress.com/" },
       { label: "Design file and prototypes", href: "https://www.figma.com/design/mE2kO8rvdFJb7etuBeSc2M/SOS-Express?node-id=2214-59039&t=CNqHQTeVQAFaiHG0-1" },
     ],
     image: { src: F("MQ8E3kGVYFWWlz4cvRrpnkNwk.png"), alt: "SOS Express courier delivery view on a laptop" },

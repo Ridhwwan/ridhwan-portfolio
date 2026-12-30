@@ -3,7 +3,7 @@
 export type Client = { name: string; logo: string; href?: string };
 
 export const CLIENTS: Client[] = [
-  { name: "SOS Express", logo: "/logos/row-sos.webp", href: "https://sosexpressltd.com/" },
+  { name: "SOS Express", logo: "/logos/row-sos.webp", href: "https://shipsosexpress.com/" },
   { name: "Bento Development", logo: "/logos/row-bento.webp", href: "https://bentosms.com" },
   { name: "Alveum", logo: "/logos/row-alveum.webp" },
   { name: "Cendmate", logo: "/logos/row-cendmate.webp", href: "https://apps.apple.com/us/app/cendmate/id6748617937" },
